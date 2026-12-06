@@ -1,0 +1,85 @@
+% Relatório do TP de Grafos -- modelo SBC.
+% Baixe sbc-template.sty e sbc.bst do site da SBC (Modelos para publicação de artigos)
+% e coloque-os nesta pasta antes de compilar:
+%   pdflatex relatorio && bibtex relatorio && pdflatex relatorio && pdflatex relatorio
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage{graphicx,url,booktabs,amsmath}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+
+\sloppy
+
+\title{Rede de colaboração do scikit-learn:\\uma análise com biblioteca de grafos própria}
+
+\author{Lucas\inst{1}, Sara Alves\inst{1}, Beatriz Santos\inst{1}}
+
+\address{Instituto de Ciências Exatas e Informática -- PUC Minas\\
+  Belo Horizonte -- MG -- Brasil}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+TODO (inglês, até 10 linhas).
+\end{abstract}
+
+\begin{resumo}
+TODO: Este trabalho implementa uma biblioteca de grafos direcionados simples em
+Python, com representações por matriz e por listas de adjacência, e a utiliza
+para modelar e analisar a rede de colaboração do repositório
+\texttt{scikit-learn/scikit-learn} no GitHub entre dezembro de 2025 e novembro de 2026.
+\end{resumo}
+
+\section{Introdução}
+TODO: objetivos; justificativa da escolha do scikit-learn (relevância, diversidade
+de colaboradores, cultura de revisão com múltiplas aprovações, dados públicos);
+período analisado.
+
+\section{Fundamentação teórica}
+\subsection{Redes de colaboração em software livre}
+TODO
+\subsection{PageRank}
+TODO: $PR(v) = \frac{1-d}{N} + d\left[\sum_{u \to v} PR(u)\frac{w(u,v)}{W_{out}(u)} + \frac{D}{N}\right]$
+\cite{page1999pagerank,brin1998anatomy}. Incluir execução manual em grafo pequeno.
+\subsection{Propagação de rótulos e modularidade}
+TODO \cite{raghavan2007near,newman2004finding}.
+
+\section{Biblioteca de grafos}
+TODO: diagrama de classes (\texttt{AbstractGraph}, \texttt{AdjacencyMatrixGraph},
+\texttt{AdjacencyListGraph}); tabela de decisões e de complexidades (copiar do README);
+estratégia de testes (equivalência aleatória entre representações).
+
+\section{Coleta e modelagem}
+TODO: endpoints usados; tabela de regras e pesos; tratamento de bots, contas
+excluídas, autointerações, contagem dupla; números do \texttt{parse\_report.json}.
+
+\section{Metodologia}
+TODO: construção dos quatro grafos; parâmetros ($d=0{,}85$, tolerância $10^{-6}$,
+10 seeds); comparação com/sem peso e volume $\times$ importância (Spearman).
+
+\section{Resultados e discussão}
+TODO: tabela de estatísticas ($|V|$, $|E|$, densidade, componentes fracos, graus
+máximos); top-10 de cada método; figuras do Gephi (tamanho = PageRank, cor =
+comunidade, ForceAtlas2); respostas às perguntas de pesquisa.
+
+\section{Limitações}
+TODO: interações fora do GitHub, bots residuais, contas múltiplas, recorte
+temporal, sensibilidade a $d$ e às seeds, escolha do alvo em eventos com vários
+participantes.
+
+\section{Conclusão e trabalhos futuros}
+TODO
+
+\section{Contribuições individuais}
+\begin{itemize}
+  \item \textbf{Lucas}: TODO
+  \item \textbf{Sara Alves}: TODO
+  \item \textbf{Beatriz Santos}: TODO
+\end{itemize}
+Uso de ferramentas de IA: ver \texttt{AI\_LOG.md} no repositório.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
