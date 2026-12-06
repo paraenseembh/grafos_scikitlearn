@@ -1,0 +1,62 @@
+[
+ {
+  "id": 101,
+  "user": {
+   "login": "alice",
+   "type": "User"
+  },
+  "issue_url": "https://api.github.com/repos/x/y/issues/1",
+  "created_at": "2026-01-11T00:00:00Z"
+ },
+ {
+  "id": 102,
+  "user": {
+   "login": "bob",
+   "type": "User"
+  },
+  "issue_url": "https://api.github.com/repos/x/y/issues/1",
+  "created_at": "2026-01-12T00:00:00Z"
+ },
+ {
+  "id": 103,
+  "user": {
+   "login": "dependabot[bot]",
+   "type": "Bot"
+  },
+  "issue_url": "https://api.github.com/repos/x/y/issues/2",
+  "created_at": "2026-02-02T00:00:00Z"
+ },
+ {
+  "id": 104,
+  "user": null,
+  "issue_url": "https://api.github.com/repos/x/y/issues/2",
+  "created_at": "2026-02-03T00:00:00Z"
+ },
+ {
+  "id": 105,
+  "user": {
+   "login": "ghost",
+   "type": "User"
+  },
+  "issue_url": "https://api.github.com/repos/x/y/issues/1",
+  "created_at": "2026-01-13T00:00:00Z"
+ },
+ {
+  "id": 106,
+  "user": {
+   "login": "carol",
+   "type": "User"
+  },
+  "issue_url": "https://api.github.com/repos/x/y/issues/6",
+  "created_at": "2026-06-01T00:00:00Z"
+ },
+ {
+  "id": 107,
+  "user": {
+   "login": "alice",
+   "type": "User"
+  },
+  "issue_url": "https://api.github.com/repos/x/y/issues/1",
+  "created_at": "2027-01-01T00:00:00Z"
+ }
+]

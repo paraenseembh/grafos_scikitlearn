@@ -1,0 +1,12 @@
+{
+ "number": 2,
+ "user": {
+  "login": "carol",
+  "type": "User"
+ },
+ "merged_at": "2026-02-10T10:00:00Z",
+ "merged_by": {
+  "login": "alice",
+  "type": "User"
+ }
+}
