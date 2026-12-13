@@ -39,3 +39,14 @@ ai: cria pasta grafos/ com os 4 grafos de usuários e suas explicações
 - Pendente para o grupo: rodar coletor + parser + gerar_grafos com token
   próprio e conferir as hipóteses das explicações com os dados reais.
 ```
+
+## 2026-12-13 — Progresso na etapa 3 do coletor (Claude Code)
+
+```
+ai: mostra progresso na etapa 3 do coletor
+
+- Pedido: coleta parecia parada na etapa 3 (sem mensagens).
+- IA alterou: collector/github_collector.py passa a mostrar total de itens,
+  quantos já estavam baixados e progresso a cada 100 requisições.
+- Validação: testes pytest passando; comportamento de retomada inalterado.
+```
