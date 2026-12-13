@@ -1,0 +1,46 @@
+{
+  "discussoes": {
+    "V": 157,
+    "V_ativos": 157,
+    "E": 1102,
+    "densidade": 0.04499428384778703,
+    "componentes_fracos": 1,
+    "maior_componente": 157,
+    "grau_entrada_max": 28,
+    "grau_saida_max": 51,
+    "peso_total": 2902.0
+  },
+  "issues": {
+    "V": 157,
+    "V_ativos": 109,
+    "E": 157,
+    "densidade": 0.00641025641025641,
+    "componentes_fracos": 50,
+    "maior_componente": 107,
+    "grau_entrada_max": 4,
+    "grau_saida_max": 19,
+    "peso_total": 486.0
+  },
+  "revisao": {
+    "V": 157,
+    "V_ativos": 68,
+    "E": 354,
+    "densidade": 0.014453699167074964,
+    "componentes_fracos": 90,
+    "maior_componente": 68,
+    "grau_entrada_max": 10,
+    "grau_saida_max": 37,
+    "peso_total": 4947.0
+  },
+  "consolidado": {
+    "V": 157,
+    "V_ativos": 157,
+    "E": 1351,
+    "densidade": 0.05516086885513637,
+    "componentes_fracos": 1,
+    "maior_componente": 157,
+    "grau_entrada_max": 30,
+    "grau_saida_max": 70,
+    "peso_total": 8335.0
+  }
+}

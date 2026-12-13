@@ -19,3 +19,23 @@ ai: gera versão v1 do TP (biblioteca, pipeline, algoritmos, testes)
 - Pendente para o grupo: revisar e entender cada decisão, rodar a coleta,
   escrever a análise e as contribuições individuais.
 ```
+
+## 2026-12-13 — Pasta `grafos/` (Claude Code)
+
+```
+ai: cria pasta grafos/ com os 4 grafos de usuários e suas explicações
+
+- Pedido: "criar os principais grafos de relações entre usuários a partir
+  da biblioteca de grafos e da base do scikit-learn, com explicações".
+- IA escreveu: grafos/gerar_grafos.py (gera GEXF, arestas.csv, PNG e
+  resultados.md por grafo, resumo comparativo e painel), layout
+  Fruchterman-Reingold à mão (só para desenho), gerador de dados
+  SINTÉTICOS, 4 explicações (discussões, issues, revisão, consolidado)
+  com exemplo pequeno e PageRank calculado à mão, e 4 testes novos.
+- Validação: 81 testes pytest passando; exemplo das explicações e
+  iteração 1 do PageRank conferidos pelo código.
+- Não feito: coleta real (sem acesso à API do scikit-learn nesta sessão).
+  O exemplo em grafos/exemplo_sintetico/ é FICTÍCIO e não vai no relatório.
+- Pendente para o grupo: rodar coletor + parser + gerar_grafos com token
+  próprio e conferir as hipóteses das explicações com os dados reais.
+```

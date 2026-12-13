@@ -21,6 +21,7 @@ collector/           Etapa 2: baixa JSON bruto da API do GitHub -> data/raw/
 parser/              data/raw -> data/interactions.csv  (offline, testável)
 builder/             interactions.csv -> 4 grafos da grafolib
 algorithms/          PageRank ponderado, propagação de rótulos, modularidade, estatísticas
+grafos/              os 4 grafos de relações entre usuários: explicações + gerador (GEXF, PNG, resultados)
 app.py               menu em terminal da Etapa 2
 tests/               pytest (Etapa 1 e Etapa 2)
 relatorio/           relatório LaTeX (modelo SBC)
@@ -68,6 +69,12 @@ python -m parser.parse_raw
 
 ```bash
 python app.py --report
+```
+
+Grafos, figuras e explicações (pasta [`grafos/`](grafos/README.md)):
+
+```bash
+python -m grafos.gerar_grafos
 ```
 
 Para o menu interativo, rode `python app.py`. Os arquivos `.gexf`, `resultados.json` e `estatisticas.csv` são gravados em `output/`.
