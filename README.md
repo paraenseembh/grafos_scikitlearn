@@ -3,9 +3,9 @@
 Trabalho prático de **Teoria de Grafos e Computabilidade**, PUC Minas, 2026/2 (Prof. Gabriel Fonseca).
 Grupo: Lucas, Sara Alves e Beatriz Santos.
 
-> **Versão v1.** A biblioteca, os testes, o pipeline e os dois algoritmos estão implementados e testados.
-> A **coleta real** do `scikit-learn/scikit-learn` ainda **não foi executada**: os resultados em
-> `tests/fixtures/` são um exemplo **fictício** escrito à mão para os testes e **não** devem aparecer no relatório.
+> A biblioteca, os testes, o pipeline e os dois algoritmos estão implementados e testados, e a coleta real do
+> `scikit-learn/scikit-learn` (dez/2025 a nov/2026) já foi feita: resultados em `grafos/scikit-learn/`.
+> Os dados em `tests/fixtures/` e `grafos/exemplo_sintetico/` são **fictícios** e não devem aparecer no relatório.
 
 ## Estrutura
 
@@ -22,6 +22,7 @@ parser/              data/raw -> data/interactions.csv  (offline, testável)
 builder/             interactions.csv -> 4 grafos da grafolib
 algorithms/          PageRank ponderado, propagação de rótulos, modularidade, estatísticas
 grafos/              os 4 grafos de relações entre usuários: explicações + gerador (GEXF, PNG, resultados)
+video/               vídeo-resumo do projeto (resumo_projeto.mp4), gerador e roteiro de narração
 app.py               menu em terminal da Etapa 2
 tests/               pytest (Etapa 1 e Etapa 2)
 relatorio/           relatório LaTeX (modelo SBC)
@@ -98,6 +99,7 @@ Sugestão: antes do período completo, faça uma coleta de 1 mês (`--since 2026
 | Peso NaN/∞/não numérico | `InvalidWeightError` | evita propagar valores inválidos para os algoritmos |
 | Matriz: ausência de aresta | `None` (e não `0`) | peso 0 é um peso válido |
 | Lista: `succ` **e** `pred` | dobro de memória | predecessores e grau de entrada em O(1), essenciais para PageRank e BFS |
+| `isSuccessor(u,v)` e `isPredecessor(u,v)` | ambos verdadeiros quando existe a aresta `(u, v)` | definição da seção 2.4 do enunciado: "v é sucessor de u" e "u é predecessor de v" |
 | Extensões da API | `getSuccessors`, `getPredecessors`, `getEdges`, `set/getVertexLabel` | sem elas, PageRank ficaria O(n²) por vértice; o rótulo é o login no Gephi |
 
 Complexidades:
@@ -127,7 +129,7 @@ Aresta `u → v` significa que **u age em direção a v**.
 - **Comentários inline de revisão** não são coletados: pertencem a uma review já contada (evita contagem dupla).
 - **Abertura de issue/PR** não tem alvo, então vira **peso do vértice** (volume de atividade).
 - **Alvo** de qualquer evento = autor do item (não os comentaristas anteriores).
-- **Descartados** (contados em `data/parse_report.json`): autointerações, bots (`type == "Bot"` ou login `*[bot]`), contas excluídas (`user` nulo ou `ghost`), eventos fora do período e duplicatas (`event_id`).
+- **Descartados** (contados em `data/parse_report.json`): autointerações, bots (`type == "Bot"`, login `*[bot]` ou lista `EXTRA_BOTS`, que hoje contém `scikit-learn-bot`), contas excluídas (`user` nulo ou `ghost`), eventos fora do período e duplicatas (`event_id`).
 - **Período** filtrado pela data do evento, não pelo `updated_at` do item.
 - **Índices**: um mapa global `login → índice` (ordem alfabética), igual nos quatro grafos.
 

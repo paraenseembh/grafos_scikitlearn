@@ -31,7 +31,9 @@ from pathlib import Path
 
 WEIGHTS = {"comment": 2, "close": 3, "review": 4, "merge": 5, "open": 1}
 FIELDS = ["source_login", "target_login", "type", "weight", "timestamp", "item_number", "event_id"]
-EXTRA_BOTS: set[str] = set()  # contas de automação sem sufixo [bot], se forem identificadas
+# Contas de automação sem sufixo [bot] e com type == "User" (identificadas olhando os dados):
+# scikit-learn-bot abre PRs de atualização de lock files e issues de falha de CI.
+EXTRA_BOTS: set[str] = {"scikit-learn-bot"}
 
 
 @dataclass
@@ -64,7 +66,8 @@ def _login(user: dict | None, report: ParseReport) -> str | None:
 
 
 def _is_bot(user: dict | None) -> bool:
-    return bool(user) and (user.get("type") == "Bot" or str(user.get("login", "")).endswith("[bot]"))
+    login = str((user or {}).get("login", ""))
+    return bool(user) and (user.get("type") == "Bot" or login.endswith("[bot]") or login in EXTRA_BOTS)
 
 
 def parse(raw: Path, since: str | None = None, until: str | None = None) -> tuple[list[dict], ParseReport]:
@@ -160,6 +163,26 @@ def parse(raw: Path, since: str | None = None, until: str | None = None) -> tupl
     return rows, report
 
 
+def refilter_csv(csv_path: Path) -> int:
+    """Aplica EXTRA_BOTS a um interactions.csv já gerado (sem precisar do data/raw).
+    Mesmo efeito de rodar o parser de novo: descarta eventos com bot em qualquer ponta."""
+    with csv_path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    keep = [r for r in rows if r["source_login"] not in EXTRA_BOTS and r["target_login"] not in EXTRA_BOTS]
+    removed = len(rows) - len(keep)
+    write_csv(keep, csv_path)
+    rep_path = csv_path.with_name("parse_report.json")
+    if rep_path.exists() and removed:
+        rep = json.loads(rep_path.read_text())
+        for r in rows:
+            if r["source_login"] in EXTRA_BOTS or r["target_login"] in EXTRA_BOTS:
+                rep["kept"][r["type"]] -= 1
+        rep["discarded"]["bot"] = rep["discarded"].get("bot", 0) + removed
+        rep["bots_removed"] = sorted(set(rep["bots_removed"]) | EXTRA_BOTS)
+        rep_path.write_text(json.dumps(rep, indent=2, ensure_ascii=False))
+    return removed
+
+
 def write_csv(rows: list[dict], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
@@ -174,7 +197,12 @@ def main(argv=None) -> None:
     ap.add_argument("--out", default="data/interactions.csv")
     ap.add_argument("--since")
     ap.add_argument("--until")
+    ap.add_argument("--refiltrar", action="store_true",
+                    help="só reaplica EXTRA_BOTS ao --out existente (não precisa de data/raw)")
     args = ap.parse_args(argv)
+    if args.refiltrar:
+        print(f"{refilter_csv(Path(args.out))} eventos com EXTRA_BOTS removidos de {args.out}")
+        return
     rows, report = parse(Path(args.raw), args.since, args.until)
     write_csv(rows, Path(args.out))
     rep_path = Path(args.out).with_name("parse_report.json")

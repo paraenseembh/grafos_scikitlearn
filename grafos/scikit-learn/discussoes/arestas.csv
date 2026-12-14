@@ -1,7 +1,5 @@
 origem,destino,peso
-lesteve,scikit-learn-bot,246.0
 ogrisel,cakedev0,172.0
-ogrisel,scikit-learn-bot,146.0
 ogrisel,lorentzenchr,106.0
 lorentzenchr,cakedev0,102.0
 ogrisel,betatim,96.0
@@ -27,7 +25,6 @@ ogrisel,DeaMariaLeon,46.0
 cakedev0,itamarst,44.0
 jeremiedbb,lorentzenchr,44.0
 lesteve,jeremiedbb,44.0
-StefanieSenger,scikit-learn-bot,42.0
 lesteve,lorentzenchr,42.0
 lorentzenchr,amueller,42.0
 antoinebaker,ogrisel,40.0
@@ -46,13 +43,11 @@ glemaitre,DeaMariaLeon,34.0
 jeremiedbb,StefanieSenger,34.0
 AnneBeyer,godofecht,32.0
 lorentzenchr,betatim,32.0
-AnneBeyer,scikit-learn-bot,30.0
 cakedev0,maxmbay,30.0
 lesteve,FrancoisPgm,30.0
 lesteve,StefanieSenger,30.0
 FrancoisPgm,jeremiedbb,28.0
 StefanieSenger,jeremiedbb,28.0
-betatim,scikit-learn-bot,28.0
 david-cortes-intel,betatim,28.0
 jeremiedbb,cakedev0,28.0
 jeremiedbb,snath-xoc,28.0
@@ -68,7 +63,6 @@ ogrisel,snath-xoc,26.0
 DeaMariaLeon,AnneBeyer,24.0
 antoinebaker,lorentzenchr,24.0
 cakedev0,lesteve,24.0
-jeremiedbb,scikit-learn-bot,24.0
 lesteve,virchan,24.0
 lorentzenchr,david-cortes,24.0
 lucyleeow,StefanieSenger,24.0
@@ -78,7 +72,6 @@ adam2392,cakedev0,22.0
 adam2392,lorentzenchr,22.0
 antoinebaker,samronsin,22.0
 cakedev0,david-cortes-intel,22.0
-cakedev0,scikit-learn-bot,22.0
 jeremiedbb,lucyleeow,22.0
 lorentzenchr,OmarManzoor,22.0
 lorentzenchr,lesteve,22.0
@@ -118,7 +111,6 @@ lesteve,lucyleeow,16.0
 lorentzenchr,ZeyuSun,16.0
 lucyleeow,prakritim01,16.0
 virchan,lorentzenchr,16.0
-virchan,scikit-learn-bot,16.0
 AnneBeyer,lesteve,14.0
 DeaMariaLeon,lesteve,14.0
 StefanieSenger,betatim,14.0
@@ -250,13 +242,11 @@ lesteve,lepennec,8.0
 lorentzenchr,JasonLiJT,8.0
 lorentzenchr,direkkakkar319-ops,8.0
 lorentzenchr,jorisvandenbossche,8.0
-lorentzenchr,scikit-learn-bot,8.0
 lucyleeow,jaffourt,8.0
 lucyleeow,jeremiedbb,8.0
 lucyleeow,qinhanmin2014,8.0
 mathaziz,AnneBeyer,8.0
 nandanadileep,ehtisham2005,8.0
-nandanadileep,scikit-learn-bot,8.0
 ogrisel,adam2392,8.0
 ogrisel,eiviani-lanl,8.0
 ogrisel,gautamvarmadatla,8.0
@@ -332,8 +322,6 @@ glemaitre,virchan,6.0
 glevv,ZeyuSun,6.0
 gregoryschwartzman,BenJourdan,6.0
 hariharan077,ogrisel,6.0
-imann128,scikit-learn-bot,6.0
-itamarst,scikit-learn-bot,6.0
 jasperjonkhans,david-cortes-intel,6.0
 jeremiedbb,AshutoshDevpura,6.0
 jeremiedbb,DimitriPapadopoulos,6.0
@@ -855,7 +843,6 @@ DeaMariaLeon,lucyleeow,2.0
 DeaMariaLeon,maaz7409,2.0
 DeaMariaLeon,mlkbsalah,2.0
 DeaMariaLeon,rawsun007,2.0
-DeaMariaLeon,scikit-learn-bot,2.0
 DeaMariaLeon,xiaoyaoqilan,2.0
 Dev-PrinceSubedi,tttthomasssss,2.0
 Dhruvi-kanabar30,Aaraviitkgp,2.0
@@ -894,7 +881,6 @@ FlorianTseng,lesteve,2.0
 FrancoisPgm,AnneBeyer,2.0
 FrancoisPgm,naveen-111q,2.0
 FrancoisPgm,oryktos,2.0
-FrancoisPgm,scikit-learn-bot,2.0
 FrancoisPgm,thedanindanger,2.0
 FrancoisPgm,virchan,2.0
 GAUTAMSANSWAL,jshn9515,2.0
@@ -1688,7 +1674,6 @@ lcrmorin,fabio-t,2.0
 lcrmorin,mw66,2.0
 lcrmorin,rth,2.0
 lcrmorin,tmcclintock,2.0
-leroyvn,scikit-learn-bot,2.0
 lesshaste,adrinjalali,2.0
 lesshaste,scttfrdmn,2.0
 lesteve,Aaraviitkgp,2.0
@@ -1983,7 +1968,6 @@ n-o-t-mugen,ogrisel,2.0
 nandanadileep,glemaitre,2.0
 nandanadileep,mglowacki100,2.0
 napetrov,ogrisel,2.0
-ngoldbaum,scikit-learn-bot,2.0
 nikhil-agrawal123,amueller,2.0
 nikhil-agrawal123,timotta,2.0
 nisha-muthurajan,chubukov,2.0
@@ -2100,7 +2084,6 @@ shivamlalakiya,betatim,2.0
 shivamlalakiya,david-cortes-intel,2.0
 shivamlalakiya,dirkpadfield,2.0
 shlok0603,gweberbv-beep,2.0
-shnhdan,scikit-learn-bot,2.0
 shubhampotdar4122003-debug,david-cortes-intel,2.0
 sindhukodati,reshamas,2.0
 snath-xoc,cakedev0,2.0

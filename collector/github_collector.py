@@ -149,17 +149,21 @@ def collect(repo: str, since: str, until: str, raw: Path, token: str | None) -> 
     collect_paginated(client, f"{base}/issues/comments", {"since": since_iso}, raw / "issue_comments")
 
     print("[3/4] detalhes de issues fechadas e PRs mergeados")
+    pendentes = []
     for it in issues:
         n = it["number"]
         if "pull_request" in it:
             if in_period((it["pull_request"] or {}).get("merged_at"), since, until):
-                p = raw / "pull_detail" / f"{n}.json"
-                if not p.exists():
-                    _save(p, client.get(f"{base}/pulls/{n}").json())
+                pendentes.append((raw / "pull_detail" / f"{n}.json", f"{base}/pulls/{n}"))
         elif it.get("state") == "closed" and in_period(it.get("closed_at"), since, until):
-            p = raw / "issue_detail" / f"{n}.json"
-            if not p.exists():
-                _save(p, client.get(f"{base}/issues/{n}").json())
+            pendentes.append((raw / "issue_detail" / f"{n}.json", f"{base}/issues/{n}"))
+    ja_baixados = sum(p.exists() for p, _ in pendentes)
+    print(f"  {len(pendentes)} itens no total, {ja_baixados} já baixados antes")
+    for i, (p, url) in enumerate(pendentes, 1):
+        if not p.exists():
+            _save(p, client.get(url).json())
+        if i % 100 == 0 or i == len(pendentes):
+            print(f"  detalhes: {i}/{len(pendentes)}")
 
     print("[4/4] reviews de PRs")
     prs = [it for it in issues if "pull_request" in it]
@@ -167,7 +171,7 @@ def collect(repo: str, since: str, until: str, raw: Path, token: str | None) -> 
         p = raw / "pull_reviews" / f"{it['number']}.json"
         if not p.exists():
             _save(p, collect_all_pages(client, f"{base}/pulls/{it['number']}/reviews"))
-        if i % 100 == 0:
+        if i % 100 == 0 or i == len(prs):
             print(f"  reviews: {i}/{len(prs)} PRs")
 
     print(f"Concluído. Chamadas à API nesta execução: {client.calls}")

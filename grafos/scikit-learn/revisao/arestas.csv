@@ -1,8 +1,6 @@
 origem,destino,peso
 jeremiedbb,FrancoisPgm,906.0
-ogrisel,scikit-learn-bot,773.0
 OmarManzoor,lorentzenchr,621.0
-jeremiedbb,scikit-learn-bot,526.0
 ogrisel,cakedev0,394.0
 ogrisel,jeremiedbb,340.0
 virchan,lorentzenchr,335.0
@@ -39,7 +37,6 @@ lucyleeow,lorentzenchr,126.0
 jeremiedbb,StefanieSenger,125.0
 cakedev0,lorentzenchr,124.0
 virchan,jeremiedbb,124.0
-lesteve,scikit-learn-bot,121.0
 antoinebaker,lorentzenchr,120.0
 ogrisel,OmarManzoor,119.0
 betatim,lesteve,118.0
@@ -85,7 +82,6 @@ antoinebaker,ogrisel,60.0
 StefanieSenger,antoinebaker,59.0
 StefanieSenger,lorentzenchr,59.0
 lorentzenchr,itamarst,59.0
-betatim,scikit-learn-bot,58.0
 glemaitre,DeaMariaLeon,58.0
 lucyleeow,OmarManzoor,57.0
 AnneBeyer,FrancoisPgm,56.0
@@ -106,7 +102,6 @@ adam2392,lorentzenchr,47.0
 lorentzenchr,betatim,47.0
 thomasjpfan,jeremiedbb,47.0
 ogrisel,moi90,46.0
-StefanieSenger,scikit-learn-bot,45.0
 adrinjalali,lorentzenchr,45.0
 jeremiedbb,adrinjalali,45.0
 cakedev0,betatim,44.0
@@ -128,9 +123,7 @@ thomasjpfan,itamarst,38.0
 OmarManzoor,antoinebaker,37.0
 lorentzenchr,adc-trust-ai,37.0
 thomasjpfan,ArturoAmorQ,37.0
-cakedev0,scikit-learn-bot,36.0
 cakedev0,virchan,36.0
-glemaitre,scikit-learn-bot,36.0
 lesteve,lorentzenchr,36.0
 virchan,DeaMariaLeon,36.0
 virchan,cakedev0,36.0
@@ -473,7 +466,6 @@ AnneBeyer,leweex95,8.0
 AnneBeyer,lucyleeow,8.0
 AnneBeyer,mcvincekova,8.0
 AnneBeyer,sauravyadav1008,8.0
-AnneBeyer,scikit-learn-bot,8.0
 ArturoAmorQ,RudrenduPaul,8.0
 Daniel15568,lucascolley,8.0
 DeaMariaLeon,jcrist,8.0
@@ -549,7 +541,6 @@ virchan,dhananjaym123,8.0
 virchan,glemaitre,8.0
 virchan,mariam851,8.0
 virchan,nzirkind,8.0
-virchan,scikit-learn-bot,8.0
 ylechelle,ogrisel,8.0
 StefanieSenger,karansgotit,5.0
 adrinjalali,snath-xoc,5.0

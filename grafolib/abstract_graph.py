@@ -108,16 +108,20 @@ class AbstractGraph(ABC):
 
     # ------------------------------------------- relações (via hasEdge)
     def isSuccessor(self, u: int, v: int) -> bool:
-        """v é sucessor de u  <=>  existe (u, v)."""
+        """v é sucessor de u  <=>  existe a aresta (u, v)."""
         self._validate_vertex(u)
         self._validate_vertex(v)
         return self.hasEdge(u, v)
 
     def isPredecessor(self, u: int, v: int) -> bool:
-        """v é predecessor de u  <=>  existe (v, u)."""
+        """u é predecessor de v  <=>  existe a aresta (u, v).
+
+        Seção 2.4 do enunciado: isSuccessor(u,v) e isPredecessor(u,v) retornam
+        verdadeiro quando existe a aresta de u para v. As duas consultas
+        respondem à mesma pergunta, cada uma do ponto de vista de um extremo."""
         self._validate_vertex(u)
         self._validate_vertex(v)
-        return self.hasEdge(v, u)
+        return self.hasEdge(u, v)
 
     def isDivergent(self, u1: int, v1: int, u2: int, v2: int) -> bool:
         """(u1,v1) e (u2,v2) são divergentes se saem do mesmo vértice."""
