@@ -3,9 +3,9 @@
 Trabalho prático de **Teoria de Grafos e Computabilidade**, PUC Minas, 2026/2 (Prof. Gabriel Fonseca).
 Grupo: Lucas, Sara Alves e Beatriz Santos.
 
-> **Versão v1.** A biblioteca, os testes, o pipeline e os dois algoritmos estão implementados e testados.
-> A **coleta real** do `scikit-learn/scikit-learn` ainda **não foi executada**: os resultados em
-> `tests/fixtures/` são um exemplo **fictício** escrito à mão para os testes e **não** devem aparecer no relatório.
+> A biblioteca, os testes, o pipeline e os dois algoritmos estão implementados e testados, e a coleta real do
+> `scikit-learn/scikit-learn` (dez/2025 a nov/2026) já foi feita: resultados em `grafos/scikit-learn/`.
+> Os dados em `tests/fixtures/` e `grafos/exemplo_sintetico/` são **fictícios** e não devem aparecer no relatório.
 
 ## Estrutura
 
@@ -99,6 +99,7 @@ Sugestão: antes do período completo, faça uma coleta de 1 mês (`--since 2026
 | Peso NaN/∞/não numérico | `InvalidWeightError` | evita propagar valores inválidos para os algoritmos |
 | Matriz: ausência de aresta | `None` (e não `0`) | peso 0 é um peso válido |
 | Lista: `succ` **e** `pred` | dobro de memória | predecessores e grau de entrada em O(1), essenciais para PageRank e BFS |
+| `isSuccessor(u,v)` e `isPredecessor(u,v)` | ambos verdadeiros quando existe a aresta `(u, v)` | definição da seção 2.4 do enunciado: "v é sucessor de u" e "u é predecessor de v" |
 | Extensões da API | `getSuccessors`, `getPredecessors`, `getEdges`, `set/getVertexLabel` | sem elas, PageRank ficaria O(n²) por vértice; o rótulo é o login no Gephi |
 
 Complexidades:

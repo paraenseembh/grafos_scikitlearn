@@ -90,7 +90,11 @@ def test_direcao(G):
     g.addEdge(0, 1)
     assert g.hasEdge(0, 1) and not g.hasEdge(1, 0)
     assert g.isSuccessor(0, 1) and not g.isSuccessor(1, 0)
-    assert g.isPredecessor(1, 0) and not g.isPredecessor(0, 1)
+    # enunciado 2.4: isPredecessor(u,v) é verdadeiro quando existe a aresta (u, v)
+    assert g.isPredecessor(0, 1) and not g.isPredecessor(1, 0)
+    for u in range(2):
+        for v in range(2):
+            assert g.isPredecessor(u, v) == g.isSuccessor(u, v) == g.hasEdge(u, v)
     assert g.getVertexOutDegree(0) == 1 and g.getVertexInDegree(1) == 1
 
 

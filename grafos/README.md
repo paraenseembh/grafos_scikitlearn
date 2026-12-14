@@ -17,11 +17,9 @@ o `matplotlib` só desenha as figuras.
 | Pasta | Conteúdo | Pode ir para o relatório? |
 |---|---|---|
 | `exemplo_sintetico/` | grafos gerados a partir de dados **inventados** (`mantenedor_01`, `contrib_07`, `usuario_042`...) por `exemplo_sintetico.py` | **Não.** Só mostra o formato dos grafos e testa o pipeline |
-| `scikit-learn/` | grafos dos **dados reais** | Sim. A pasta é criada quando vocês rodarem a coleta (passo a passo abaixo) |
+| `scikit-learn/` | grafos dos **dados reais** | Sim |
 
-> A coleta real ainda não foi feita: o ambiente em que estes arquivos foram gerados não tinha
-> acesso à API do GitHub para o repositório `scikit-learn/scikit-learn`. Com um token pessoal,
-> os comandos abaixo geram tudo em `grafos/scikit-learn/` no mesmo formato do exemplo.
+> A coleta real já foi feita (dez/2025 a nov/2026): os grafos estão em [`scikit-learn/`](scikit-learn/resumo.md).
 
 ## Como gerar com os dados reais
 

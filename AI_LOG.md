@@ -81,3 +81,19 @@ ai: reescreve roteiro de narração do vídeo para gravação
   dicas de gravação/edição e pronúncia.
 - Pendente para o grupo: ensaiar com o vídeo e ajustar a divisão.
 ```
+
+## 2026-12-14 — Auditoria contra o enunciado oficial (Claude Code)
+
+```
+ai: audita o TP contra o enunciado e corrige isPredecessor
+
+- Pedido: conferir se todos os requisitos estão cumpridos, considerando o
+  .tex do enunciado enviado pelo aluno.
+- IA encontrou: isPredecessor(u,v) testava a aresta (v,u), mas a seção 2.4
+  do enunciado define verdadeiro quando existe (u,v). Corrigido na
+  AbstractGraph, no teste e na demo; decisão registrada no README.
+- IA atualizou: avisos desatualizados no README e em grafos/README.
+- Validação: 81 testes passando; demo completa sem falhas inesperadas.
+- Pendente para o grupo: relatório SBC (7-15 páginas), figuras do Gephi,
+  commits individuais, merge no main, PDF e .zip.
+```

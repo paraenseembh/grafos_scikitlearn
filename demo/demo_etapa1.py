@@ -50,7 +50,8 @@ def demo(cls):
 
     print("\n[Relações]")
     call(g, "isSuccessor", 0, 1)
-    call(g, "isPredecessor", 2, 1)
+    call(g, "isPredecessor", 0, 1)  # 0 é predecessor de 1 (existe a aresta 0 -> 1)
+    call(g, "isPredecessor", 1, 0)
     call(g, "isDivergent", 0, 1, 0, 2)
     call(g, "isConvergent", 0, 2, 3, 2)
     call(g, "isConvergent", 0, 1, 0, 2)
