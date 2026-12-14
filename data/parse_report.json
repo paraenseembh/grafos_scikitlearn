@@ -1,0 +1,26 @@
+{
+  "kept": {
+    "open": 2665,
+    "comment": 5441,
+    "close": 532,
+    "merge": 1010,
+    "review": 4349
+  },
+  "discarded": {
+    "out_of_period": 7113,
+    "bot": 1023,
+    "deleted_account": 12,
+    "self_comment": 2973,
+    "comment_unknown_item": 3,
+    "self_close": 105,
+    "self_merge": 68,
+    "self_review": 2613
+  },
+  "bots_removed": [
+    "Copilot",
+    "copilot-pull-request-reviewer[bot]",
+    "copilot-swe-agent[bot]",
+    "dependabot[bot]",
+    "github-actions[bot]"
+  ]
+}
