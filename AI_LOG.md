@@ -135,3 +135,16 @@ ai: gera as figuras do relatório com o Gephi Toolkit, sem abrir o Gephi
 - Validação: |V| e |E| das figuras iguais aos do relatório; PDF compilado
   sem erros (com substituto local do estilo SBC).
 ```
+
+## 2026-12-14 — Contribuições individuais (Claude Code)
+
+```
+ai: preenche contribuições individuais no relatório
+
+- Pedido: registrar que Sara e Beatriz produziram os roteiros dos slides,
+  do vídeo e da apresentação, revisaram o texto e discutiram em grupo os
+  caminhos do projeto.
+- IA alterou: seção de contribuições e parágrafo de uso de IA do
+  relatorio.tex; nenhuma pendência restante no texto.
+- Validação: PDF compilado sem erros, 14 páginas.
+```
