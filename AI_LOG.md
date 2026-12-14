@@ -97,3 +97,23 @@ ai: audita o TP contra o enunciado e corrige isPredecessor
 - Pendente para o grupo: relatório SBC (7-15 páginas), figuras do Gephi,
   commits individuais, merge no main, PDF e .zip.
 ```
+
+## 2026-12-14 — Relatório completo (Claude Code)
+
+```
+ai: escreve o relatório SBC com os resultados reais
+
+- Pedido: preencher o relatório completo (escrita por LLM incentivada pela
+  disciplina), marcando as figuras do Gephi como pendentes.
+- IA escreveu: relatorio/relatorio.tex (todas as seções, 10 tabelas,
+  diagrama de classes, execução manual do PageRank, discussão), 10 novas
+  referências no .bib e relatorio/figuras/LEIA.md (passo a passo do Gephi).
+- Validação: números conferidos contra os resultados; compilado localmente
+  com substituto do estilo SBC: 14 páginas, sem erros nem citações quebradas.
+- Correções: a análise dos dados reais desmentiu duas frases anteriores
+  ("comentários dominam a soma" e "estrelas desconectadas"); ajustadas no
+  vídeo, no roteiro e nas explicações de grafos/.
+- Pendente para o grupo: figuras do Gephi, contribuições individuais de
+  cada integrante, revisão do texto e compilação no Overleaf com o
+  template oficial da SBC.
+```

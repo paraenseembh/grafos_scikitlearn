@@ -48,3 +48,10 @@ Este é o ponto mais interessante para a discussão:
 
 Apresentar o consolidado como visão geral, mas tirar as conclusões sobre papéis (triagem,
 revisão, debate) dos grafos específicos, usando o consolidado para mostrar o que se perde ao somar.
+
+## O que os dados reais mostraram (dez/2025 a nov/2026)
+
+Em **peso**, a revisão domina o consolidado (64% do peso total, contra 32% das discussões).
+Em **alcance**, dominam as discussões (1.340 pessoas, contra 396 na revisão). Por isso o ranking
+completo do consolidado se parece com o das discussões (Spearman 0,89), mas o topo vem da
+revisão: 8 dos 10 primeiros do consolidado também estão no top-10 da revisão.

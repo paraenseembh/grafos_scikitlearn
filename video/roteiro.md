@@ -103,9 +103,9 @@ fez cada parte do trabalho (o professor pode perguntar sobre ela).
 
 ### 15. O que o consolidado esconde · 2:14 a 2:23 · **Beatriz**
 
-*Na tela: barras: discussões 0,89, revisão 0,46.*
+*Na tela: barras: discussões 0,89, revisão 0,46, issues 0,40.*
 
-> O consolidado se parece com as discussões e pouco com a revisão. Os comentários dominam a soma.
+> O consolidado segue as discussões, que alcançam mais gente, mas o topo vem da revisão.
 
 ### 16. Comunidades · 2:23 a 2:34 · **Beatriz**
 
@@ -171,7 +171,7 @@ Implementamos à mão o PageRank ponderado, que mostra quem recebe atenção, e 
 
 Abrir muitas issues e PRs tem pouca relação com ser central: volume não é importância.
 
-O consolidado se parece com as discussões e pouco com a revisão. Os comentários dominam a soma.
+O consolidado segue as discussões, que alcançam mais gente, mas o topo vem da revisão.
 
 Na revisão, um único núcleo revisa quase tudo. Nas discussões, dois grupos grandes, mas instáveis. Nas issues, a modularidade alta vem das estrelas.
 

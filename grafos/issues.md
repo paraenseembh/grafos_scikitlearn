@@ -52,3 +52,11 @@ No transposto a ordem inverte: ana e caio, que fizeram a triagem, ficam em cima.
 
 Issues fechadas por bots de "stale" são descartadas junto com os bots. Issues convertidas em
 discussões ou transferidas para outro repositório podem sumir da coleta.
+
+## O que os dados reais mostraram (dez/2025 a nov/2026)
+
+As estrelas se confirmaram, mas **não estão desconectadas**: os 313 usuários ativos formam um
+único componente fraco, porque as estrelas se ligam pelos próprios triadores. Só 18 pessoas
+fecharam issues de outros (os 5 primeiros emitem 72% do peso), e a modularidade alta
+(Q = 0,57) vem dessa topologia em estrelas, não de equipes. Detalhes em
+[`scikit-learn/issues/resultados.md`](scikit-learn/issues/resultados.md) e no relatório.

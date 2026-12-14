@@ -299,7 +299,7 @@ def c_soma(fig, t):
     ax = fig.add_axes([0.2, 0.30, 0.6, 0.38])
     barras(ax, ["Discussões", "Revisão", "Issues"], [spearman_consolidado(g) for g in ("discussoes", "revisao", "issues")],
            t, AZUL, fmt="{:.2f}", maxv=1.0)
-    legenda(fig, "Comentários são muitos e dominam a soma: a estrutura de revisão quase some no consolidado.", t, 2.0)
+    legenda(fig, "Discussões alcançam muito mais gente e ditam a ordem geral; o topo do ranking vem da revisão.", t, 2.0)
 
 
 def c_comunidades(fig, t):
@@ -309,7 +309,7 @@ def c_comunidades(fig, t):
     itens = [("Revisão", f"Q = {br(qr[0])}",
               f"um único núcleo de {cr[0]} das {STATS['revisao']['V_ativos']} pessoas: os mesmos mantenedores revisam tudo"),
              ("Discussões", f"Q = {br(qd[0])} ± {br(qd[1])}", f"dois grupos grandes ({cd[0]} e {cd[1]}), mas instáveis entre seeds"),
-             ("Issues", f"Q = {br(qi[0])}", "alto só porque o grafo é feito de estrelas desconectadas (triagem)")]
+             ("Issues", f"Q = {br(qi[0])}", "alto porque o grafo é formado por estrelas em torno de poucos triadores, não por equipes")]
     for i, (g, q, txt) in enumerate(itens):
         al, y = fade(t, 0.5 + i * 0.8), 0.64 - i * 0.15
         fig.text(0.08, y, g, fontsize=32, weight="bold", alpha=al, va="center")

@@ -1,83 +1,742 @@
 % Relatório do TP de Grafos -- modelo SBC.
-% Baixe sbc-template.sty e sbc.bst do site da SBC (Modelos para publicação de artigos)
-% e coloque-os nesta pasta antes de compilar:
+% Compilação recomendada: Overleaf, a partir do template oficial da SBC
+% (https://www.overleaf.com/latex/templates/sbc-conferences-template-updated-sbc-template-dot-sty-v2017/pyhttxftxjqn),
+% copiando este arquivo, referencias.bib e a pasta figuras/.
+% Localmente: coloque sbc-template.sty e sbc.bst nesta pasta e rode
 %   pdflatex relatorio && bibtex relatorio && pdflatex relatorio && pdflatex relatorio
+%
+% Marcações em VERMELHO no PDF indicam pendências do grupo:
+%   \gephicell -> figura do Gephi ainda não enviada (ver figuras/LEIA.md)
+%   \pendente  -> texto que só o grupo pode preencher
 \documentclass[12pt]{article}
 \usepackage{sbc-template}
-\usepackage{graphicx,url,booktabs,amsmath}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
+\usepackage{graphicx,url,booktabs,amsmath,amssymb,xcolor,tikz}
+\usetikzlibrary{positioning,arrows.meta}
 
 \sloppy
 
-\title{Rede de colaboração do scikit-learn:\\uma análise com biblioteca de grafos própria}
+% --------------------------------------------------------------- pendências
+\newcommand{\pendente}[1]{\textcolor{red}{\textbf{[PENDENTE: #1]}}}
+\newcommand{\gephicell}[2]{% arquivo, subtítulo
+  \begin{minipage}[t]{.485\textwidth}\centering
+    \IfFileExists{figuras/#1}{%
+      \includegraphics[width=\textwidth,height=6.2cm,keepaspectratio]{figuras/#1}%
+    }{%
+      \fbox{\parbox[c][4.6cm][c]{.94\textwidth}{\centering
+        \textcolor{red}{\textbf{[FIGURA DO GEPHI PENDENTE]}}\\[4pt]
+        \footnotesize\texttt{relatorio/figuras/#1}\\[2pt]
+        instruções em \texttt{figuras/LEIA.md}}}%
+    }\\[2pt]
+    {\small #2}
+  \end{minipage}}
+
+\title{Quem colabora com quem no scikit-learn?\\
+Uma análise de redes de interação no GitHub\\com uma biblioteca de grafos própria}
 
 \author{Lucas\inst{1}, Sara Alves\inst{1}, Beatriz Santos\inst{1}}
 
-\address{Instituto de Ciências Exatas e Informática -- PUC Minas\\
+\address{Instituto de Ciências Exatas e Informática\\
+  Pontifícia Universidade Católica de Minas Gerais (PUC Minas)\\
   Belo Horizonte -- MG -- Brasil}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-TODO (inglês, até 10 linhas).
+This work presents a Python library for simple directed graphs, with adjacency
+matrix and adjacency list implementations behind a common abstract API, and uses
+it to model the collaboration network of the \texttt{scikit-learn} repository on
+GitHub between December 2025 and November 2026. From 10,613 interactions among
+1,597 users we built four weighted graphs (discussions, issue management, code
+review and a consolidated graph) and applied two methods implemented from
+scratch: weighted PageRank and label propagation evaluated by modularity. The
+results show a small core of maintainers concentrating review and triage, a weak
+correlation between activity volume and structural importance, and no clear
+modular structure in the review network. The consolidated graph mixes review
+weight with the much wider reach of discussions, hiding the roles of each user.
 \end{abstract}
 
 \begin{resumo}
-TODO: Este trabalho implementa uma biblioteca de grafos direcionados simples em
-Python, com representações por matriz e por listas de adjacência, e a utiliza
-para modelar e analisar a rede de colaboração do repositório
-\texttt{scikit-learn/scikit-learn} no GitHub entre dezembro de 2025 e novembro de 2026.
+Este trabalho apresenta uma biblioteca em Python para grafos simples e
+direcionados, com implementações por matriz e por lista de adjacência sob uma
+API abstrata comum, e a utiliza para modelar a rede de colaboração do
+repositório \texttt{scikit-learn} no GitHub entre dezembro de 2025 e novembro de
+2026. A partir de 10.613 interações entre 1.597 usuários, foram construídos
+quatro grafos ponderados (discussões, gerenciamento de \textit{issues}, revisão
+de código e consolidado) e aplicados dois métodos implementados pelo grupo:
+PageRank ponderado e propagação de rótulos avaliada por modularidade. Os
+resultados mostram um núcleo pequeno de mantenedores que concentra a revisão e a
+triagem, correlação fraca entre volume de atividade e importância estrutural e
+ausência de estrutura modular clara na rede de revisão. O grafo consolidado
+mistura o peso da revisão com o alcance muito maior das discussões, escondendo
+os papéis de cada usuário.
 \end{resumo}
 
+% =====================================================================
 \section{Introdução}
-TODO: objetivos; justificativa da escolha do scikit-learn (relevância, diversidade
-de colaboradores, cultura de revisão com múltiplas aprovações, dados públicos);
-período analisado.
 
-\section{Fundamentação teórica}
+Projetos de software livre de grande porte dependem de um trabalho coletivo que
+vai muito além de escrever código: é preciso discutir propostas, fazer a
+triagem de relatos de erro, revisar contribuições e decidir o que é integrado.
+Plataformas como o GitHub registram publicamente essas ações, o que permite
+estudá-las como uma \emph{rede}: os participantes são vértices e cada interação
+entre duas pessoas é uma aresta \cite{dabbish2012social}. A análise dessas redes
+ajuda a responder perguntas como quem sustenta o projeto, se a comunidade se
+divide em grupos e se a quantidade de atividade de alguém reflete a sua
+importância para a colaboração.
+
+Este trabalho tem dois objetivos. O primeiro é construir uma biblioteca de
+grafos simples e direcionados, com duas representações internas (matriz e lista
+de adjacência) e uma API comum, sem recorrer a bibliotecas prontas de grafos. O
+segundo é usar essa biblioteca para coletar, modelar e analisar as interações
+entre usuários de um repositório público do GitHub, aplicando dois métodos da
+literatura implementados pelo próprio grupo.
+
+O repositório escolhido foi o \texttt{scikit-learn/scikit-learn}, biblioteca de
+aprendizado de máquina em Python \cite{pedregosa2011scikit}. A escolha se
+justifica por quatro motivos. (i) \emph{Relevância}: é uma das bibliotecas de
+ciência de dados mais usadas e tem dezenas de milhares de estrelas no GitHub,
+muito acima do mínimo de 5.000 recomendado. (ii) \emph{Diversidade}: recebe
+contribuições de mantenedores remunerados por diferentes instituições, de
+colaboradores regulares e de usuários ocasionais. (iii) \emph{Cultura de
+revisão}: a política de contribuição do projeto exige, em regra, aprovações de
+mais de um mantenedor antes de um \textit{merge}, o que torna a rede de revisão
+especialmente rica. (iv) \emph{Disponibilidade de dados}: todo o histórico de
+\textit{issues}, \textit{pull requests} (PRs), comentários e revisões é público e
+acessível pela API do GitHub. O período analisado vai de \textbf{1º de dezembro
+de 2025 a 30 de novembro de 2026} (12 meses fechados).
+
+O restante do texto está organizado assim: a Seção~\ref{sec:teoria} apresenta a
+fundamentação teórica; a Seção~\ref{sec:biblioteca} descreve a biblioteca; a
+Seção~\ref{sec:coleta} trata da coleta e da modelagem; a
+Seção~\ref{sec:metodologia} descreve a metodologia; a
+Seção~\ref{sec:resultados} apresenta e discute os resultados; as
+Seções~\ref{sec:limitacoes} e~\ref{sec:conclusao} trazem as limitações e as
+conclusões; e a Seção~\ref{sec:contrib} identifica as contribuições individuais.
+
+% =====================================================================
+\section{Fundamentação teórica}\label{sec:teoria}
+
 \subsection{Redes de colaboração em software livre}
-TODO
-\subsection{PageRank}
-TODO: $PR(v) = \frac{1-d}{N} + d\left[\sum_{u \to v} PR(u)\frac{w(u,v)}{W_{out}(u)} + \frac{D}{N}\right]$
-\cite{page1999pagerank,brin1998anatomy}. Incluir execução manual em grafo pequeno.
+
+Redes de colaboração modelam pessoas como vértices e trabalhos conjuntos como
+arestas. Newman mostrou, em redes de coautoria
+científica, propriedades que se repetem em muitos sistemas sociais: um
+componente gigante que reúne a maioria dos participantes, distribuição de graus
+muito desigual e presença de grupos coesos \cite{newman2001structure}. Em
+software livre, estudos clássicos dos projetos Apache e Mozilla encontraram um
+padrão de ``núcleo e periferia'': um grupo pequeno de desenvolvedores realiza a
+maior parte do trabalho, enquanto muitos participantes contribuem de forma
+esporádica \cite{mockus2002two}. Crowston e Howison mostraram que
+redes de interação em projetos livres costumam ser centralizadas, com poucas
+pessoas concentrando a comunicação \cite{crowston2005social}. No GitHub, a
+transparência das ações (quem comentou, revisou ou integrou) torna essas
+relações observáveis e influencia como os desenvolvedores avaliam e coordenam o
+trabalho uns dos outros \cite{dabbish2012social}.
+
+Como a mesma pessoa pode interagir muitas vezes com outra, redes de colaboração
+são naturalmente \emph{ponderadas}: o peso de uma aresta acumula a frequência e a
+intensidade das interações \cite{newman2004weighted}. Também são
+\emph{direcionadas}, porque quem revisa o PR de alguém não está na mesma posição
+de quem tem o PR revisado.
+
+\subsection{PageRank ponderado}
+
+O PageRank \cite{page1999pagerank,brin1998anatomy} mede a importância de um
+vértice pela importância dos vértices que apontam para ele: receber arestas de
+vértices importantes vale mais do que receber de vértices periféricos. Na versão
+ponderada usada aqui, cada vértice distribui sua importância entre os sucessores
+proporcionalmente ao peso das arestas:
+\begin{equation}
+PR(v) = \frac{1-d}{N} + d\left[\sum_{u \to v} PR(u)\,\frac{w(u,v)}{W_{out}(u)} + \frac{D}{N}\right],
+\end{equation}
+em que $N$ é o número de vértices, $d$ é o fator de amortecimento ($d=0{,}85$),
+$W_{out}(u)$ é a soma dos pesos que saem de $u$ e $D$ é a soma do PageRank dos
+vértices sem arestas de saída (\textit{dangling}), redistribuída uniformemente.
+O cálculo é iterativo e para quando a variação entre duas iterações, medida pela
+norma $L_1$, fica abaixo de $10^{-6}$. Cada iteração custa $O(N + E)$.
+
+\paragraph{Execução manual.} Considere quatro usuários (ana~=~0, beto~=~1,
+caio~=~2, duda~=~3) e as arestas de revisão ana$\to$beto (peso 9),
+ana$\to$caio (9) e caio$\to$beto (8). Com $PR_0 = 0{,}25$ para todos, os
+pesos de saída são $W_{out}(\text{ana}) = 18$ e $W_{out}(\text{caio}) = 8$;
+beto e duda não têm saída, logo $D = 0{,}5$. O termo comum a todos é
+$0{,}15/4 + 0{,}85 \cdot 0{,}5/4 = 0{,}14375$. A Tabela~\ref{tab:prmanual}
+mostra a primeira iteração; o valor de beto, por exemplo, é
+$0{,}14375 + 0{,}85\,(0{,}25 \cdot 9/18 + 0{,}25 \cdot 8/8) = 0{,}4625$.
+Após 12 iterações, beto termina com 0,435, por receber revisões de dois
+usuários, um dos quais (caio) também é revisado.
+
+\begin{table}[htb]
+\centering
+\caption{Primeira iteração do PageRank no exemplo manual (conferida por teste unitário).}
+\label{tab:prmanual}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Vértice & Contribuições recebidas & $PR_1$ & $PR$ final \\ \midrule
+ana  & --                                         & 0,14375 & 0,165 \\
+beto & $0{,}85\,(0{,}25\cdot\frac{9}{18} + 0{,}25\cdot\frac{8}{8})$ & 0,46250 & 0,435 \\
+caio & $0{,}85\,(0{,}25\cdot\frac{9}{18})$       & 0,25000 & 0,235 \\
+duda & --                                         & 0,14375 & 0,165 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Com a convenção de arestas adotada (Seção~\ref{sec:coleta}), em que a aresta vai
+de quem age para quem recebe a ação, o PageRank destaca quem \emph{recebe}
+interações relevantes. Para destacar quem \emph{age} (revisores, triadores), o
+mesmo algoritmo é aplicado ao grafo transposto.
+
 \subsection{Propagação de rótulos e modularidade}
-TODO \cite{raghavan2007near,newman2004finding}.
 
-\section{Biblioteca de grafos}
-TODO: diagrama de classes (\texttt{AbstractGraph}, \texttt{AdjacencyMatrixGraph},
-\texttt{AdjacencyListGraph}); tabela de decisões e de complexidades (copiar do README);
-estratégia de testes (equivalência aleatória entre representações).
+A propagação de rótulos \cite{raghavan2007near} detecta comunidades em tempo
+quase linear. Cada vértice começa com um rótulo único; a cada iteração, os
+vértices são visitados em ordem aleatória e cada um adota o rótulo de maior peso
+total entre os seus vizinhos, com empates resolvidos ao acaso. O processo para
+quando todo vértice já tem um rótulo máximo entre os vizinhos. Como o resultado
+depende da ordem de visita, o método é executado com várias sementes. Neste
+trabalho o grafo é tratado como não direcionado, com peso
+$A_{ij} = w(i,j) + w(j,i)$, porque pertencer a uma comunidade é uma questão de
+\emph{quem interage com quem}, independentemente de quem iniciou.
 
-\section{Coleta e modelagem}
-TODO: endpoints usados; tabela de regras e pesos; tratamento de bots, contas
-excluídas, autointerações, contagem dupla; números do \texttt{parse\_report.json}.
+A qualidade de uma partição é medida pela modularidade
+\cite{newman2004finding,newman2004weighted}, que compara o peso interno de cada
+comunidade com o esperado ao acaso:
+\begin{equation}
+Q = \sum_{c} \left[\frac{W_{in}(c)}{W} - \left(\frac{D_c}{2W}\right)^{2}\right],
+\end{equation}
+em que $W$ é o peso total das arestas, $W_{in}(c)$ é o peso das arestas internas
+à comunidade $c$ e $D_c$ é a soma dos graus ponderados dos seus vértices. Valores
+próximos de zero indicam ausência de estrutura modular; na prática, valores
+acima de cerca de 0,3 já indicam comunidades nítidas \cite{newman2004finding,fortunato2010community}.
 
-\section{Metodologia}
-TODO: construção dos quatro grafos; parâmetros ($d=0{,}85$, tolerância $10^{-6}$,
-10 seeds); comparação com/sem peso e volume $\times$ importância (Spearman).
+% =====================================================================
+\section{Biblioteca de grafos}\label{sec:biblioteca}
 
-\section{Resultados e discussão}
-TODO: tabela de estatísticas ($|V|$, $|E|$, densidade, componentes fracos, graus
-máximos); top-10 de cada método; figuras do Gephi (tamanho = PageRank, cor =
-comunidade, ForceAtlas2); respostas às perguntas de pesquisa.
+\subsection{Arquitetura}
 
-\section{Limitações}
-TODO: interações fora do GitHub, bots residuais, contas múltiplas, recorte
-temporal, sensibilidade a $d$ e às seeds, escolha do alvo em eventos com vários
-participantes.
+A biblioteca (pacote \texttt{grafolib}) segue a estrutura exigida
+(Figura~\ref{fig:classes}). A classe abstrata \texttt{AbstractGraph} concentra
+tudo o que não depende da representação: número de vértices, pesos e rótulos dos
+vértices, validação de índices e de pesos, as consultas de relação
+(\texttt{isSuccessor}, \texttt{isPredecessor}, \texttt{isDivergent},
+\texttt{isConvergent}, \texttt{isIncident}), que são escritas apenas com
+\texttt{hasEdge}, e as propriedades globais (\texttt{isEmptyGraph},
+\texttt{isCompleteGraph}, \texttt{isConnected}) e a exportação para o Gephi.
+As classes concretas implementam somente os métodos que dependem da estrutura
+de dados. O pacote se chama \texttt{grafolib}, e não \texttt{graphlib}, porque
+este último já é um módulo da biblioteca padrão do Python.
 
-\section{Conclusão e trabalhos futuros}
-TODO
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=left, font=\footnotesize, inner sep=4pt},
+  >={Triangle[open]}]
+\node[box] (abs) {\textbf{\textit{AbstractGraph}}\\[2pt]
+numVertices, pesos e rótulos dos vértices\\
+\_validate\_vertex, \_validate\_weight\\
+isSuccessor, isPredecessor, isDivergent, isConvergent,\\
+isIncident, isEmptyGraph, isCompleteGraph, isConnected,\\
+exportToGEPHI \quad \textit{abstratos:} hasEdge, addEdge, removeEdge,\\
+getEdgeCount, graus, pesos de aresta, sucessores, predecessores};
+\node[box, below left=1.1cm and -2.6cm of abs] (mat) {\textbf{AdjacencyMatrixGraph}\\[2pt]
+adj[u][v] = peso ou None\\ vetores inDeg, outDeg};
+\node[box, below right=1.1cm and -2.6cm of abs] (lst) {\textbf{AdjacencyListGraph}\\[2pt]
+succ[u] = \{v: peso\}\\ pred[v] = \{u: peso\}};
+\draw[->] (mat.north) -- (abs.south -| mat.north);
+\draw[->] (lst.north) -- (abs.south -| lst.north);
+\end{tikzpicture}
+\caption{Diagrama de classes simplificado da biblioteca \texttt{grafolib}.}
+\label{fig:classes}
+\end{figure}
 
-\section{Contribuições individuais}
+\subsection{Representações}
+
+Na \textbf{matriz de adjacência}, \texttt{adj[u][v]} guarda o peso da aresta ou
+\texttt{None} quando ela não existe. Não se usa 0 para indicar ausência, porque
+peso 0 é um valor válido. Vetores de grau de entrada e de saída são atualizados
+em cada inserção e remoção, de modo que os graus são obtidos em $O(1)$. Na
+\textbf{lista de adjacência}, cada vértice tem dois dicionários: sucessores e
+predecessores, ambos com o peso. Guardar as duas direções dobra a memória, mas
+torna predecessores e grau de entrada $O(1)$, o que é essencial para o PageRank
+e para a busca usada em \texttt{isConnected}. A Tabela~\ref{tab:complex} resume
+as complexidades.
+
+\begin{table}[htb]
+\centering
+\caption{Complexidade das operações nas duas representações ($n$ vértices, $m$ arestas).}
+\label{tab:complex}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Operação & Matriz & Lista \\ \midrule
+\texttt{hasEdge}, \texttt{addEdge}, \texttt{removeEdge}, pesos & $O(1)$ & $O(1)$ esperado \\
+Graus de entrada e saída & $O(1)$ & $O(1)$ \\
+Sucessores / predecessores de $u$ & $O(n)$ & $O(\text{grau})$ \\
+\texttt{isConnected} (BFS) & $O(n^2)$ & $O(n+m)$ \\
+Memória & $O(n^2)$ & $O(n+m)$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Na Etapa~2 os grafos reais usam a lista: com 1.597 vértices e menos de 3.000
+arestas, a matriz teria mais de 2,5 milhões de células quase todas vazias. A
+matriz é usada nos testes de equivalência e pode ser escolhida no
+\textit{builder} para subgrafos pequenos.
+
+\subsection{Decisões de implementação}
+
+A Tabela~\ref{tab:decisoes} lista as decisões que o enunciado deixa a cargo do
+grupo. A API foi estendida, sem remover nem renomear métodos obrigatórios, com
+\texttt{getSuccessors}, \texttt{getPredecessors}, \texttt{getEdges} e
+\texttt{set/getVertexLabel}: sem elas, o PageRank teria de testar
+\texttt{hasEdge} para todos os pares, a um custo $O(n^2)$ por iteração, e o login
+do usuário não poderia aparecer no Gephi.
+
+\begin{table}[htb]
+\centering
+\caption{Decisões de implementação da biblioteca.}
+\label{tab:decisoes}
+\small
+\begin{tabular}{@{}p{5.2cm}p{8.6cm}@{}}
+\toprule
+Ponto & Decisão \\ \midrule
+Peso inicial de vértice / aresta & 0,0 / 1,0 (uma aresta sem peso explícito conta como uma interação) \\
+\texttt{addEdge} repetido & idempotente: não altera contador nem peso \\
+Laço $(u,u)$ & lança \texttt{SelfLoopError} \\
+Índice fora de $[0,n)$ & lança \texttt{InvalidVertexError} \\
+Aresta inexistente em remoção, pesos, divergência, convergência, incidência & lança \texttt{EdgeNotFoundError} \\
+Mesma aresta duas vezes em divergência/convergência & \texttt{False}: não são duas arestas distintas \\
+\texttt{isSuccessor(u,v)}, \texttt{isPredecessor(u,v)} & verdadeiros quando existe a aresta $(u,v)$, conforme o enunciado \\
+\texttt{isConnected} & conectividade fraca por BFS; $n \le 1$ é conexo \\
+\texttt{isCompleteGraph} & $m = n(n-1)$, válido porque o grafo é simples \\
+Peso NaN, infinito ou não numérico & lança \texttt{InvalidWeightError} \\
+Exportação & GEXF 1.3, \texttt{defaultedgetype="directed"}, peso e atributos extras por vértice \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Testes e demonstração}
+
+A suíte de testes (\texttt{pytest}) tem 81 casos. Os 52 da biblioteca cobrem
+casos-limite (grafo com um vértice, índices $-1$ e $n$, laço, aresta repetida,
+remoção e reinserção), o lançamento de cada exceção, a consistência dos
+contadores (após cada operação, o número de arestas é igual à soma dos graus de
+saída e à soma dos graus de entrada), as propriedades de grafo vazio e completo
+e a leitura do GEXF gerado. O teste mais importante é o de \textbf{equivalência
+entre representações}: a mesma sequência aleatória de operações, com semente
+fixa, é aplicada às duas classes, e todas as consultas da API precisam devolver
+o mesmo resultado. Um programa de demonstração separado
+(\texttt{demo/demo\_etapa1.py}) percorre todas as operações nas duas
+representações, inclusive as que devem gerar erro, imprimindo entrada e saída.
+
+% =====================================================================
+\section{Coleta e modelagem}\label{sec:coleta}
+
+\subsection{Coleta}
+
+A coleta usa a API REST do GitHub e é separada em três programas, para que a
+análise possa ser refeita sem nova coleta: o \textbf{coletor} só baixa dados e
+salva cada página em JSON; o \textbf{parser} só transforma os arquivos salvos em
+uma tabela de interações (\texttt{data/interactions.csv}); e o \textbf{builder}
+monta os grafos. Os \textit{endpoints} usados foram:
+\texttt{/issues?state=all} (\textit{issues} e PRs, separados pelo campo
+\texttt{pull\_request}); \texttt{/issues/comments} (comentários em
+\textit{issues} e PRs); \texttt{/issues/\{n\}} (campo \texttt{closed\_by});
+\texttt{/pulls/\{n\}} (campo \texttt{merged\_by}); e
+\texttt{/pulls/\{n\}/reviews} (revisões e aprovações).
+
+O coletor pagina com 100 itens por página, autentica com um \textit{token}
+pessoal lido de variável de ambiente (nunca versionado), respeita os cabeçalhos
+\texttt{X-RateLimit-Remaining} e \texttt{X-RateLimit-Reset}, trata o limite
+secundário (respostas 403 e 429 com \texttt{Retry-After}) com espera exponencial
+e repete requisições em erros 5xx. Cada página é gravada de forma atômica antes
+de ser processada, o que torna a coleta \textbf{retomável}: se for interrompida,
+basta executá-la de novo. Como o parâmetro \texttt{since} da API filtra pela
+data de \emph{atualização} do item, o parser filtra cada evento pela sua própria
+data (criação do comentário, envio da revisão, fechamento ou \textit{merge}).
+
+\subsection{Regras de modelagem}
+
+Cada vértice é um usuário do GitHub. A aresta $(u,v)$ significa que \textbf{$u$
+agiu sobre um item aberto por $v$}. A Tabela~\ref{tab:regras} mostra as regras e
+os pesos, que seguem a sugestão do enunciado. Quando o mesmo par ordenado
+interage várias vezes, os pesos são somados em uma única aresta: se ela não
+existe, usa-se \texttt{addEdge} seguido de \texttt{setEdgeWeight(w)}; se já
+existe, \texttt{setEdgeWeight(getEdgeWeight + w)}. Os pesos crescem com o grau de
+responsabilidade da ação: comentar é aberto a qualquer pessoa, enquanto fechar,
+revisar e integrar exigem permissão e assumem responsabilidade pelo resultado.
+
+\begin{table}[htb]
+\centering
+\caption{Regras de construção das arestas $(u,v)$.}
+\label{tab:regras}
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+Grafo & Evento & Peso \\ \midrule
+Discussões & $u$ comenta \textit{issue} ou PR aberto por $v$ & 2 \\
+Gerenciamento de \textit{issues} & $u$ fecha \textit{issue} aberta por $v$ & 3 \\
+Revisão e integração & $u$ envia revisão (qualquer estado) no PR de $v$ & 4 \\
+Revisão e integração & $u$ faz \textit{merge} do PR de $v$ & 5 \\
+Consolidado & soma de todos os eventos no mesmo par ordenado & $\Sigma$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+As decisões que o enunciado pede para documentar foram as seguintes.
 \begin{itemize}
-  \item \textbf{Lucas}: TODO
-  \item \textbf{Sara Alves}: TODO
-  \item \textbf{Beatriz Santos}: TODO
+  \item \textbf{Contagem dupla.} Uma aprovação \emph{é} uma revisão
+  (\texttt{state = APPROVED}), então cada envio de revisão conta peso 4 uma única
+  vez, seja aprovação, pedido de mudanças ou comentário de revisão. Revisões
+  \texttt{PENDING} (rascunhos não enviados) são ignoradas. Comentários
+  \textit{inline} de revisão não são coletados, porque pertencem a uma revisão já
+  contada.
+  \item \textbf{Abertura de itens.} Abrir uma \textit{issue} ou um PR não envolve
+  outro usuário e, portanto, não gera aresta. A abertura é registrada como
+  \textbf{peso do vértice} (número de itens abertos no período), usado como
+  medida de volume. Por isso o grafo de gerenciamento de \textit{issues} só tem
+  arestas de fechamento: é a única interação ligada à abertura e ao fechamento
+  que envolve dois usuários distintos.
+  \item \textbf{Eventos com vários participantes.} O alvo de qualquer evento é o
+  autor do item. A alternativa de ligar cada comentário aos comentários
+  anteriores geraria arestas que a API não registra (o GitHub não informa a quem
+  um comentário responde) e inflaria artificialmente as discussões longas.
+  \item \textbf{Interações consigo mesmo.} São descartadas, porque o grafo não
+  admite laços.
+  \item \textbf{Usuários automatizados.} São descartados os eventos em que uma
+  das pontas tem \texttt{type = "Bot"}, login terminado em \texttt{[bot]} ou está
+  em uma lista explícita. A inspeção dos dados revelou a conta
+  \texttt{scikit-learn-bot}, de tipo \texttt{User}, que abre PRs de atualização
+  automática e \textit{issues} de falha de integração contínua; ela apareceria
+  entre os dez primeiros do PageRank em três grafos e foi incluída na lista.
+  \item \textbf{Contas excluídas.} Eventos com usuário nulo ou \texttt{ghost} são
+  descartados.
+  \item \textbf{Identificadores.} Um único mapa \texttt{login}~$\to$~índice, em
+  ordem alfabética, é construído com todos os usuários e usado nos quatro grafos.
+  Assim, o mesmo índice representa a mesma pessoa em todas as redes, e o
+  consolidado é exatamente a soma dos três grafos específicos.
 \end{itemize}
-Uso de ferramentas de IA: ver \texttt{AI\_LOG.md} no repositório.
+
+\subsection{Dados obtidos}
+
+A Tabela~\ref{tab:dados} resume os eventos mantidos e descartados. Chamam a
+atenção as 2.613 ``autorrevisões'': o GitHub registra como revisão do tipo
+\texttt{COMMENTED} as respostas do próprio autor a comentários de revisão, o que
+confirma a necessidade de descartar autointerações. Os bots removidos foram
+\texttt{Copilot}, \texttt{copilot-pull-request-reviewer[bot]},
+\texttt{copilot-swe-agent[bot]}, \texttt{dependabot[bot]},
+\texttt{github-actions[bot]} e \texttt{scikit-learn-bot}.
+
+\begin{table}[htb]
+\centering
+\caption{Eventos mantidos e descartados (dez/2025 a nov/2026).}
+\label{tab:dados}
+\small
+\begin{tabular}{@{}lr@{\hspace{1.5cm}}lr@{}}
+\toprule
+Mantidos & & Descartados & \\ \midrule
+Comentários & 5.145 & Fora do período & 7.113 \\
+Revisões & 4.155 & Autocomentários & 2.973 \\
+\textit{Merges} & 843 & Autorrevisões & 2.613 \\
+Fechamentos de \textit{issue} & 470 & Envolvendo bots & 1.976 \\
+\textbf{Interações (arestas)} & \textbf{10.613} & Autofechamentos / auto-\textit{merges} & 105 / 68 \\
+Itens abertos (peso de vértice) & 2.431 & Contas excluídas & 12 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Metodologia}\label{sec:metodologia}
+
+O \textit{builder} lê a tabela de interações, cria o mapa global de usuários
+(1.597 pessoas) e instancia quatro objetos \texttt{AdjacencyListGraph}, inserindo
+e ponderando as arestas exclusivamente pela API da biblioteca. O rótulo de cada
+vértice é o login, e o peso do vértice é o número de itens abertos. Os quatro
+grafos são exportados em GEXF com atributos de PageRank, PageRank transposto,
+comunidade e graus ponderados, para visualização no Gephi \cite{bastian2009gephi}
+com o \textit{layout} ForceAtlas2 \cite{jacomy2014forceatlas2}.
+
+Os dois métodos foram implementados à mão sobre a interface pública de
+\texttt{AbstractGraph} (\texttt{getEdges}, sucessores, predecessores e pesos),
+de modo que funcionam com as duas representações; um teste confirma que o
+PageRank dá o mesmo resultado na matriz e na lista. Os parâmetros foram:
+\begin{itemize}
+  \item \textbf{PageRank}: $d = 0{,}85$, tolerância $L_1 < 10^{-6}$, até 200
+  iterações. Executado em três variantes por grafo: ponderado no grafo original
+  (quem recebe), ponderado no grafo transposto (quem age) e sem pesos (para medir
+  o efeito da ponderação).
+  \item \textbf{Propagação de rótulos}: grafo tratado como não direcionado, dez
+  sementes (0 a 9), até 100 iterações. Reportam-se a média e o desvio-padrão da
+  modularidade e a partição da semente com maior $Q$.
+\end{itemize}
+
+Para comparar rankings foi usada a correlação de postos de Spearman
+\cite{spearman1904proof}, calculada sobre os 1.597 vértices, e a interseção dos
+dez primeiros. Ela foi usada para comparar o PageRank com o volume de atividade
+(itens abertos), o PageRank com e sem pesos e o PageRank do consolidado com o de
+cada grafo específico. Os métodos foram validados em grafos pequenos com
+resultado calculado à mão: ciclo (PageRank uniforme), estrela, o exemplo da
+Tabela~\ref{tab:prmanual} e dois triângulos ligados por uma ponte (duas
+comunidades e modularidade conhecida). Esses casos fazem parte dos testes
+unitários. A aplicação em terminal (\texttt{app.py}) permite carregar os dados,
+construir os grafos, exibir $|V|$ e $|E|$, executar os métodos, consultar um
+usuário e exportar os grafos; o \texttt{README} descreve a reprodução passo a passo.
+
+% =====================================================================
+\section{Resultados e discussão}\label{sec:resultados}
+
+\subsection{Estrutura geral das redes}
+
+A Tabela~\ref{tab:stats} resume os quatro grafos. Como o mapa de usuários é
+global, cada grafo contém vértices isolados (pessoas que só aparecem nos outros
+grafos), e por isso a tabela distingue os vértices \emph{ativos}. Todas as redes
+são muito esparsas (densidade abaixo de 0,0011), mas, em cada uma, a maior parte
+dos vértices ativos está em um único componente fracamente conexo: 92\% nas
+discussões, 93\% na revisão e no consolidado e 100\% no gerenciamento de
+\textit{issues}. É o padrão de componente gigante típico de redes de colaboração
+\cite{newman2001structure}.
+
+\begin{table}[htb]
+\centering
+\caption{Estatísticas dos quatro grafos (1.597 usuários no mapa global).}
+\label{tab:stats}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Grafo & $V$ ativos & $E$ & Densidade & Maior comp. & $d^{-}_{max}$ & $d^{+}_{max}$ & Peso total \\ \midrule
+Discussões  & 1.340 & 2.188 & 0,00086 & 1.230 & 52 & 214 & 10.290 \\
+\textit{Issues} & 313 & 393 & 0,00015 & 313 & 6 & 109 & 1.410 \\
+Revisão     & 396 & 858 & 0,00034 & 369 & 24 & 119 & 20.835 \\
+Consolidado & 1.477 & 2.671 & 0,00105 & 1.375 & 54 & 263 & 32.535 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+A assimetria entre grau de entrada e de saída máximos já revela o padrão de
+núcleo e periferia \cite{mockus2002two,crowston2005social}. Nas
+\textit{issues}, apenas \textbf{18 pessoas} fecharam \textit{issues} de outros,
+contra 311 que tiveram \textit{issues} fechadas; os cinco maiores triadores
+emitem 72\% do peso desse grafo. Na revisão, \textbf{78 pessoas} revisaram ou
+integraram PRs de outros, contra 357 que foram revisadas, e os dez maiores
+revisores concentram 78\% do peso. Nas discussões a participação é mais ampla
+(615 pessoas comentaram em itens de outros), mas 838 dos 1.340 participantes
+(63\%) têm uma única ligação. A Figura~\ref{fig:redes} mostra
+as quatro redes.
+
+\begin{figure}[htb]
+  \centering
+  \gephicell{discussoes.png}{(a) Discussões}\hfill
+  \gephicell{issues.png}{(b) Gerenciamento de \textit{issues}}\\[8pt]
+  \gephicell{revisao.png}{(c) Revisão e integração}\hfill
+  \gephicell{consolidado.png}{(d) Consolidado}
+  \caption{As quatro redes no Gephi (\textit{layout} ForceAtlas2). Tamanho do
+  vértice proporcional ao PageRank e cor pela comunidade da propagação de
+  rótulos. Em (b), estrelas em torno dos poucos usuários que fazem a triagem; em
+  (c), um núcleo de revisores ligado a muitos autores de PRs.}
+  \label{fig:redes}
+\end{figure}
+
+\subsection{Quem é estruturalmente importante?}
+
+A Tabela~\ref{tab:top} compara, para cada grafo, os cinco primeiros do PageRank
+transposto (quem mais \emph{age} sobre o trabalho de pessoas importantes) e do
+PageRank original (quem mais \emph{recebe} interações relevantes). Os logins são
+públicos no GitHub e são citados apenas como posições estruturais na rede.
+
+\begin{table}[htb]
+\centering
+\caption{Cinco primeiros por PageRank: grafo transposto (age) e original (recebe).}
+\label{tab:top}
+\footnotesize
+\begin{tabular}{@{}c|ll|ll@{}}
+\toprule
+ & \multicolumn{2}{c|}{\textbf{Age} (transposto)} & \multicolumn{2}{c}{\textbf{Recebe} (original)} \\
+\# & Revisão & \textit{Issues} & Revisão & Consolidado \\ \midrule
+1 & \texttt{ogrisel} & \texttt{lesteve} & \texttt{cakedev0} & \texttt{cakedev0} \\
+2 & \texttt{lorentzenchr} & \texttt{lorentzenchr} & \texttt{jeremiedbb} & \texttt{jeremiedbb} \\
+3 & \texttt{jeremiedbb} & \texttt{jeremiedbb} & \texttt{lorentzenchr} & \texttt{lorentzenchr} \\
+4 & \texttt{virchan} & \texttt{ogrisel} & \texttt{DeaMariaLeon} & \texttt{ogrisel} \\
+5 & \texttt{lesteve} & \texttt{virchan} & \texttt{ogrisel} & \texttt{betatim} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Do lado de quem age, o mesmo grupo aparece em todas as redes: \texttt{ogrisel},
+\texttt{lorentzenchr}, \texttt{jeremiedbb} e \texttt{lesteve} estão entre os
+cinco primeiros do PageRank transposto nas discussões, na revisão, nas
+\textit{issues} e no consolidado. Ou seja, as mesmas poucas pessoas debatem,
+fazem a triagem e controlam o que entra no código. Do lado de quem recebe, o
+primeiro lugar na revisão e no consolidado é \texttt{cakedev0}, um autor cujos
+PRs atraem muitas rodadas de revisão de mantenedores centrais. Vários nomes
+aparecem dos dois lados (\texttt{jeremiedbb}, \texttt{lorentzenchr},
+\texttt{ogrisel}): mantenedores também escrevem código e têm seus PRs revisados
+pelos colegas, o que é coerente com a exigência de mais de uma aprovação.
+
+A rede de \textit{issues} merece um comentário à parte. Seu PageRank original é
+quase uniforme e praticamente igual ao grau de entrada (Spearman 0,995), porque
+quase ninguém tem mais de uma \textit{issue} fechada por terceiros (grau de
+entrada máximo 6). Nesse grafo, o que é informativo é o lado de quem age.
+
+\subsection{Volume de participação $\times$ importância estrutural}
+
+A Tabela~\ref{tab:spearman} mostra que o volume de atividade (itens abertos) tem
+correlação fraca com o PageRank: de 0,07 nas \textit{issues} a 0,49 na revisão.
+O topo dos dois rankings até coincide em parte, porque os mantenedores são ao
+mesmo tempo ativos e centrais (\texttt{lorentzenchr} foi quem mais abriu itens,
+133), mas a ordem geral é bem diferente. Abrir muitas \textit{issues} e PRs não
+coloca ninguém no centro da rede; o que conta é \emph{de quem} se recebe
+atenção. Um exemplo é \texttt{FrancoisPgm}, segundo maior grau de entrada
+ponderado da revisão (1.595) com 58 itens abertos, menos da metade do volume do
+primeiro colocado em volume. A distinção entre volume e importância estrutural,
+pedida no enunciado, aparece com clareza.
+
+\begin{table}[htb]
+\centering
+\caption{Correlações de Spearman do PageRank (original) com outras medidas.}
+\label{tab:spearman}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Discussões & \textit{Issues} & Revisão & Consolidado \\ \midrule
+PageRank $\times$ volume (itens abertos) & 0,30 & 0,07 & 0,49 & 0,36 \\
+PageRank $\times$ grau de entrada ponderado & 0,95 & 0,99 & 0,99 & 0,89 \\
+PageRank com $\times$ sem pesos & 0,99 & 1,00 & 1,00 & 0,97 \\
+Top-10 em comum, com $\times$ sem pesos & 10 & 8 & 8 & 9 \\
+PageRank do consolidado $\times$ este grafo & 0,89 & 0,40 & 0,46 & -- \\
+Top-10 em comum com o consolidado & 9 & 5 & 8 & -- \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Efeito da ponderação}
+
+Retirar os pesos quase não altera os rankings (Spearman entre 0,97 e 1,00, com 8
+a 10 nomes em comum no top-10). Em cada grafo específico, todas as arestas são do
+mesmo tipo ou de tipos próximos (4 e 5 na revisão), então o peso funciona
+basicamente como contagem de interações repetidas, e quem interage muito com
+alguém tende também a interagir com muitas pessoas. A maior diferença ocorre no
+consolidado (0,97), justamente onde pesos de tipos diferentes se misturam. As
+conclusões, portanto, não dependem da escolha exata dos pesos 2, 3, 4 e 5.
+
+\subsection{Grafos específicos $\times$ consolidado}
+
+O consolidado esconde uma tensão entre \emph{peso} e \emph{alcance}. Em peso, a
+revisão domina: ela responde por 64\% do peso total (20.835 de 32.535), contra
+32\% das discussões. Em alcance, as discussões dominam: envolvem 1.340 pessoas,
+contra 396 da revisão. O resultado é que o ranking completo do consolidado se
+parece muito com o das discussões (Spearman 0,89) e pouco com o da revisão
+(0,46), porque a ordem da imensa periferia é definida pelos comentários. Já o
+topo do consolidado vem da revisão: oito dos seus dez primeiros também estão no
+top-10 da revisão. Na prática, o consolidado coloca no mesmo número quem faz
+triagem, quem revisa e quem debate. Para entender os \emph{papéis}, os grafos
+específicos são indispensáveis; o consolidado serve como visão geral.
+
+\subsection{Existem comunidades?}
+
+A Tabela~\ref{tab:comunidades} resume a propagação de rótulos. Na
+\textbf{revisão}, o método converge para praticamente uma única comunidade (347
+dos 396 vértices ativos) e $Q = 0{,}02$, ou seja, não há estrutura modular: o
+mesmo núcleo de revisores atua sobre o projeto inteiro, sem divisão estável por
+módulos (árvores, pré-processamento, documentação etc.). Nas
+\textbf{discussões}, a melhor partição tem dois grupos grandes (511 e 440
+vértices), liderados respectivamente por \texttt{ogrisel}/\texttt{betatim} e por
+\texttt{lesteve}/\texttt{jeremiedbb}, mas a modularidade varia muito entre as
+sementes ($0{,}13 \pm 0{,}06$, com máximo de 0,31): a divisão não é robusta, uma
+instabilidade conhecida do método \cite{raghavan2007near,fortunato2010community}.
+Nas \textbf{\textit{issues}}, $Q = 0{,}57$ é alto, mas reflete a topologia em
+estrelas: cada triador e as pessoas cujas \textit{issues} ele fechou formam um
+grupo quase isolado, ligado aos demais apenas pelos próprios triadores. Não se
+trata de equipes, e sim da divisão informal do trabalho de triagem.
+
+\begin{table}[htb]
+\centering
+\caption{Propagação de rótulos (10 sementes) e modularidade.}
+\label{tab:comunidades}
+\small
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Grafo & $Q$ (média $\pm$ desvio) & Melhor $Q$ & Maiores comunidades (melhor semente) \\ \midrule
+Discussões & $0{,}131 \pm 0{,}062$ & 0,305 & 511, 440, 13 \\
+\textit{Issues} & $0{,}571 \pm 0{,}018$ & 0,589 & 103, 67, 27 \\
+Revisão & $0{,}021 \pm 0{,}001$ & 0,023 & 347, 7, 5 \\
+Consolidado & $0{,}056 \pm 0{,}062$ & 0,232 & 700, 487, 8 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Respondendo às perguntas da análise: os colaboradores estruturalmente mais
+importantes são um núcleo pequeno e estável de mantenedores, presente em todas as
+redes; volume de atividade e importância estrutural são medidas diferentes; a
+ponderação pouco altera os rankings; e o projeto não se divide em comunidades
+isoladas: ele se organiza em torno de um núcleo central com uma periferia ampla.
+
+% =====================================================================
+\section{Limitações}\label{sec:limitacoes}
+
+\begin{itemize}
+  \item \textbf{Interações fora do GitHub.} Listas de e-mail, canais de chat e
+  reuniões de mantenedores não aparecem nos dados; aprovações informais feitas em
+  comentário (``LGTM'') entram como discussão, e não como revisão.
+  \item \textbf{Recorte temporal.} Doze meses capturam o núcleo atual; outro
+  período pode mudar o ranking, especialmente da periferia.
+  \item \textbf{Alvo dos eventos.} Ligar todo evento ao autor do item ignora
+  diálogos entre comentaristas em discussões longas.
+  \item \textbf{Identidades.} Bots sem marcação podem ter permanecido (a lista
+  explícita foi construída por inspeção), e contas diferentes da mesma pessoa não
+  foram unificadas.
+  \item \textbf{Algoritmos.} O PageRank depende de $d$ e do tratamento de
+  vértices sem saída; a propagação de rótulos é instável entre sementes, o que
+  foi tratado com dez execuções, mas não eliminado. O Spearman sobre todos os
+  vértices inclui muitos empates entre vértices periféricos.
+  \item \textbf{Fechamentos automáticos.} \textit{Issues} fechadas por PRs
+  (``\textit{Fixes \#n}'') podem aparecer com quem fez o \textit{merge} como
+  responsável pelo fechamento, misturando triagem e integração; essa atribuição
+  não foi verificada caso a caso.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusão e trabalhos futuros}\label{sec:conclusao}
+
+O trabalho entregou uma biblioteca de grafos direcionados simples, com duas
+representações de comportamento comprovadamente equivalente, e mostrou que ela é
+suficiente para uma análise real de redes: 1.597 usuários e mais de dez mil
+interações do \texttt{scikit-learn} foram modelados em quatro grafos e analisados
+com PageRank ponderado e propagação de rótulos implementados pelo grupo.
+
+Os resultados confirmam, para um projeto atual, o padrão de núcleo e periferia
+descrito na literatura \cite{mockus2002two,crowston2005social}: um grupo pequeno
+de mantenedores concentra a triagem (18 pessoas) e a revisão (78 pessoas, das
+quais dez respondem por 78\% do peso), e é o mesmo grupo em todas as redes.
+Volume de atividade não equivale a importância estrutural, a ponderação pouco
+altera os rankings e não há divisão estável em comunidades na revisão. O grafo
+consolidado, apesar de útil como visão geral, mistura o peso da revisão com o
+alcance das discussões e esconde os papéis de cada pessoa.
+
+Como trabalhos futuros, propõe-se: implementar a centralidade de intermediação
+de Brandes para identificar quem conecta grupos; analisar a evolução temporal
+com janelas mensais; ligar comentários aos comentaristas anteriores e comparar
+com a modelagem atual; usar métodos de comunidade mais estáveis, como a
+otimização de modularidade; e cruzar a rede com os módulos do código alterados
+por cada PR, para testar se existe especialização por área.
+
+% =====================================================================
+\section{Contribuições individuais}\label{sec:contrib}
+
+\begin{itemize}
+  \item \textbf{Lucas}: configuração do repositório e do ambiente; execução da
+  coleta real com a API do GitHub, do parser e da geração dos grafos;
+  versionamento dos dados e resultados. \pendente{completar com as demais
+  atividades}
+  \item \textbf{Sara Alves}: \pendente{descrever as atividades (por exemplo:
+  revisão da modelagem, figuras do Gephi, seções do relatório, testes)}
+  \item \textbf{Beatriz Santos}: \pendente{descrever as atividades (por exemplo:
+  estudo e validação dos algoritmos, análise dos resultados, apresentação)}
+\end{itemize}
+
+\textbf{Uso de inteligência artificial.} Conforme incentivado pela disciplina, o
+grupo utilizou um assistente de IA (Claude Code) para gerar e revisar código,
+testes, documentação, figuras de prévia e a redação deste relatório. Todas as
+interações estão registradas no arquivo \texttt{AI\_LOG.md} do repositório. As
+decisões de modelagem, a execução da coleta e a interpretação dos resultados
+foram revisadas pelo grupo, que se responsabiliza pelo conteúdo.
+\pendente{confirmar que o grupo revisou o texto e ajustar este parágrafo}
+
+Código, dados e grafos exportados:
+\url{https://github.com/paraenseembh/grafos_scikitlearn}.
 
 \bibliographystyle{sbc}
 \bibliography{referencias}
