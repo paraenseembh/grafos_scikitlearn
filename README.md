@@ -22,6 +22,7 @@ parser/              data/raw -> data/interactions.csv  (offline, testável)
 builder/             interactions.csv -> 4 grafos da grafolib
 algorithms/          PageRank ponderado, propagação de rótulos, modularidade, estatísticas
 grafos/              os 4 grafos de relações entre usuários: explicações + gerador (GEXF, PNG, resultados)
+video/               vídeo-resumo do projeto (resumo_projeto.mp4), gerador e roteiro de narração
 app.py               menu em terminal da Etapa 2
 tests/               pytest (Etapa 1 e Etapa 2)
 relatorio/           relatório LaTeX (modelo SBC)
@@ -127,7 +128,7 @@ Aresta `u → v` significa que **u age em direção a v**.
 - **Comentários inline de revisão** não são coletados: pertencem a uma review já contada (evita contagem dupla).
 - **Abertura de issue/PR** não tem alvo, então vira **peso do vértice** (volume de atividade).
 - **Alvo** de qualquer evento = autor do item (não os comentaristas anteriores).
-- **Descartados** (contados em `data/parse_report.json`): autointerações, bots (`type == "Bot"` ou login `*[bot]`), contas excluídas (`user` nulo ou `ghost`), eventos fora do período e duplicatas (`event_id`).
+- **Descartados** (contados em `data/parse_report.json`): autointerações, bots (`type == "Bot"`, login `*[bot]` ou lista `EXTRA_BOTS`, que hoje contém `scikit-learn-bot`), contas excluídas (`user` nulo ou `ghost`), eventos fora do período e duplicatas (`event_id`).
 - **Período** filtrado pela data do evento, não pelo `updated_at` do item.
 - **Índices**: um mapa global `login → índice` (ordem alfabética), igual nos quatro grafos.
 

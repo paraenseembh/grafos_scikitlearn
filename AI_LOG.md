@@ -50,3 +50,21 @@ ai: mostra progresso na etapa 3 do coletor
   quantos já estavam baixados e progresso a cada 100 requisições.
 - Validação: testes pytest passando; comportamento de retomada inalterado.
 ```
+
+## 2026-12-14 — Vídeo-resumo e correção de bot (Claude Code)
+
+```
+ai: gera vídeo-resumo e remove scikit-learn-bot dos grafos
+
+- Pedido: gerar um vídeo resumindo o projeto com os dados já coletados.
+- IA encontrou: scikit-learn-bot (conta de automação sem sufixo [bot])
+  no top-10 de 3 grafos. Adicionado a EXTRA_BOTS no parser, com opção
+  --refiltrar para aplicar ao interactions.csv sem o data/raw;
+  953 eventos removidos e grafos/scikit-learn regenerado.
+- IA escreveu: video/gerar_video.py (19 cenas animadas em matplotlib +
+  ffmpeg, números lidos dos resultados), video/resumo_projeto.mp4
+  (3min01s, 1080p, sem áudio) e video/roteiro.md (narração sugerida).
+- Validação: 81 testes passando; quadros do vídeo conferidos visualmente.
+- Pendente para o grupo: revisar as interpretações, gravar a narração e
+  conferir se outros logins com "bot" no nome são automação.
+```

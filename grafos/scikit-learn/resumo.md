@@ -1,16 +1,16 @@
 # Resumo comparativo dos quatro grafos
 
 
-Fonte: `data/interactions.csv`. Usuários no mapa global: 1601.
+Fonte: `data/interactions.csv`. Usuários no mapa global: 1597.
 
 ## Estatísticas
 
 | Grafo | V ativos | E | Densidade | Comp. fracos* | Maior comp. | Grau ent. máx | Grau saí. máx | Peso total | Q (média) |
 |---|---|---|---|---|---|---|---|---|---|
-| discussoes | 1344 | 2205 | 0.00086 | 310 | 1234 | 52 | 215 | 10882 | 0.132 |
-| issues | 314 | 401 | 0.00016 | 1288 | 314 | 8 | 110 | 1596 | 0.551 |
-| revisao | 397 | 867 | 0.00034 | 1216 | 370 | 24 | 120 | 22446 | 0.058 |
-| consolidado | 1481 | 2689 | 0.00105 | 169 | 1379 | 54 | 264 | 34924 | 0.053 |
+| discussoes | 1340 | 2188 | 0.00086 | 310 | 1230 | 52 | 214 | 10290 | 0.131 |
+| issues | 313 | 393 | 0.00015 | 1285 | 313 | 6 | 109 | 1410 | 0.571 |
+| revisao | 396 | 858 | 0.00034 | 1213 | 369 | 24 | 119 | 20835 | 0.021 |
+| consolidado | 1477 | 2671 | 0.00105 | 169 | 1375 | 54 | 263 | 32535 | 0.056 |
 
 \* Conta os vértices isolados como componentes (o mapa de índices é o mesmo nos quatro grafos).
 
@@ -18,25 +18,25 @@ Fonte: `data/interactions.csv`. Usuários no mapa global: 1601.
 
 | # | discussoes | issues | revisao | consolidado |
 |---|---|---|---|---|
-| 1 | `betatim` | `scikit-learn-bot` | `cakedev0` | `cakedev0` |
-| 2 | `ogrisel` | `amueller` | `jeremiedbb` | `ogrisel` |
-| 3 | `cakedev0` | `betatim` | `lorentzenchr` | `lorentzenchr` |
-| 4 | `david-cortes-intel` | `RoboDevelopX` | `ogrisel` | `jeremiedbb` |
-| 5 | `lorentzenchr` | `mathewOracle` | `DeaMariaLeon` | `betatim` |
-| 6 | `lesteve` | `Remi-Gau` | `AnneBeyer` | `lesteve` |
-| 7 | `jeremiedbb` | `vashita-pandey` | `FrancoisPgm` | `AnneBeyer` |
-| 8 | `DeaMariaLeon` | `jeremiedbb` | `scikit-learn-bot` | `david-cortes-intel` |
-| 9 | `AnneBeyer` | `david-cortes-intel` | `lucyleeow` | `DeaMariaLeon` |
-| 10 | `scikit-learn-bot` | `lorentzenchr` | `lesteve` | `scikit-learn-bot` |
+| 1 | `ogrisel` | `amueller` | `cakedev0` | `cakedev0` |
+| 2 | `betatim` | `betatim` | `jeremiedbb` | `jeremiedbb` |
+| 3 | `cakedev0` | `RoboDevelopX` | `lorentzenchr` | `lorentzenchr` |
+| 4 | `david-cortes-intel` | `Remi-Gau` | `DeaMariaLeon` | `ogrisel` |
+| 5 | `lorentzenchr` | `mathewOracle` | `ogrisel` | `betatim` |
+| 6 | `lesteve` | `vashita-pandey` | `AnneBeyer` | `AnneBeyer` |
+| 7 | `jeremiedbb` | `david-cortes-intel` | `FrancoisPgm` | `lesteve` |
+| 8 | `DeaMariaLeon` | `jeremiedbb` | `lucyleeow` | `david-cortes-intel` |
+| 9 | `AnneBeyer` | `ogrisel` | `lesteve` | `DeaMariaLeon` |
+| 10 | `itamarst` | `lorentzenchr` | `StefanieSenger` | `FrancoisPgm` |
 
 ## Os grafos concordam? (PageRank: Spearman / nº do top-10 em comum)
 
 | | discussoes | issues | revisao | consolidado |
 |---|---|---|---|---|
-| **discussoes** | 1.00 / 10 | 0.38 / 5 | 0.17 / 8 | 0.89 / 10 |
-| **issues** | 0.38 / 5 | 1.00 / 10 | 0.02 / 3 | 0.40 / 5 |
-| **revisao** | 0.17 / 8 | 0.02 / 3 | 1.00 / 10 | 0.46 / 8 |
-| **consolidado** | 0.89 / 10 | 0.40 / 5 | 0.46 / 8 | 1.00 / 10 |
+| **discussoes** | 1.00 / 10 | 0.37 / 5 | 0.17 / 7 | 0.89 / 9 |
+| **issues** | 0.37 / 5 | 1.00 / 10 | 0.02 / 3 | 0.40 / 5 |
+| **revisao** | 0.17 / 7 | 0.02 / 3 | 1.00 / 10 | 0.46 / 8 |
+| **consolidado** | 0.89 / 9 | 0.40 / 5 | 0.46 / 8 | 1.00 / 10 |
 
 ## Painel
 

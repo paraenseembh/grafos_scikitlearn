@@ -1,14 +1,14 @@
 {
   "kept": {
-    "open": 2665,
-    "comment": 5441,
-    "close": 532,
-    "merge": 1010,
-    "review": 4349
+    "open": 2431,
+    "comment": 5145,
+    "close": 470,
+    "merge": 843,
+    "review": 4155
   },
   "discarded": {
     "out_of_period": 7113,
-    "bot": 1023,
+    "bot": 1976,
     "deleted_account": 12,
     "self_comment": 2973,
     "comment_unknown_item": 3,
@@ -21,6 +21,7 @@
     "copilot-pull-request-reviewer[bot]",
     "copilot-swe-agent[bot]",
     "dependabot[bot]",
-    "github-actions[bot]"
+    "github-actions[bot]",
+    "scikit-learn-bot"
   ]
 }

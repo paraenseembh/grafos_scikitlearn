@@ -1,8 +1,4 @@
 origem,destino,peso
-lesteve,scikit-learn-bot,93.0
-jeremiedbb,scikit-learn-bot,27.0
-ogrisel,scikit-learn-bot,27.0
-StefanieSenger,scikit-learn-bot,21.0
 virchan,swamy18,21.0
 lorentzenchr,amueller,18.0
 lesteve,digit50,15.0
@@ -26,7 +22,6 @@ adrinjalali,JohnNapier,6.0
 adrinjalali,StefanieSenger,6.0
 betatim,david-cortes-intel,6.0
 betatim,lesteve,6.0
-betatim,scikit-learn-bot,6.0
 cakedev0,parthkale275,6.0
 jeremiedbb,CSOAI-ORG,6.0
 jeremiedbb,DeaMariaLeon,6.0
@@ -43,7 +38,6 @@ lorentzenchr,giorgiop,6.0
 lorentzenchr,itamarst,6.0
 lorentzenchr,lcrmorin,6.0
 lorentzenchr,lucyleeow,6.0
-lorentzenchr,scikit-learn-bot,6.0
 ogrisel,jeremiedbb,6.0
 ogrisel,lesteve,6.0
 ogrisel,lucyleeow,6.0
@@ -137,7 +131,6 @@ cakedev0,provezano,3.0
 cakedev0,regarmukesh3g,3.0
 cakedev0,robbymeals,3.0
 cakedev0,sauravsingla,3.0
-cakedev0,scikit-learn-bot,3.0
 cakedev0,stepan-srsen,3.0
 glemaitre,banilo,3.0
 glemaitre,eeghor,3.0
@@ -396,7 +389,6 @@ virchan,lau0708,3.0
 virchan,luispedro,3.0
 virchan,matteodellamico,3.0
 virchan,mubashir1837,3.0
-virchan,scikit-learn-bot,3.0
 virchan,shipitdev,3.0
 virchan,thomassajot,3.0
 virchan,zym1010,3.0

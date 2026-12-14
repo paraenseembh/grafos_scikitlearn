@@ -8,45 +8,45 @@ grafo está em [`../../discussoes.md`](../../discussoes.md) (ou em `grafos/discu
 
 | Medida | Valor |
 |---|---|
-| Vértices (mapa global, todos os grafos) | 1601 |
-| Vértices ativos (com pelo menos uma aresta aqui) | 1344 |
-| Arestas | 2205 |
-| Densidade E / (n(n-1)) | 0.000861 |
+| Vértices (mapa global, todos os grafos) | 1597 |
+| Vértices ativos (com pelo menos uma aresta aqui) | 1340 |
+| Arestas | 2188 |
+| Densidade E / (n(n-1)) | 0.000858 |
 | Componentes fracamente conexos (inclui isolados) | 310 |
-| Maior componente fraco | 1234 |
+| Maior componente fraco | 1230 |
 | Grau de entrada máximo | 52 |
-| Grau de saída máximo | 215 |
-| Peso total das arestas | 10882 |
+| Grau de saída máximo | 214 |
+| Peso total das arestas | 10290 |
 
 ## Quem mais RECEBE interações (PageRank no grafo original, 54 iterações)
 
 | # | login | valor |
 |---|---|---|
-| 1 | `betatim` | 0.01650 |
-| 2 | `ogrisel` | 0.01647 |
-| 3 | `cakedev0` | 0.01567 |
-| 4 | `david-cortes-intel` | 0.01520 |
-| 5 | `lorentzenchr` | 0.01468 |
-| 6 | `lesteve` | 0.01455 |
-| 7 | `jeremiedbb` | 0.01030 |
-| 8 | `DeaMariaLeon` | 0.01025 |
-| 9 | `AnneBeyer` | 0.01001 |
-| 10 | `scikit-learn-bot` | 0.00936 |
+| 1 | `ogrisel` | 0.01734 |
+| 2 | `betatim` | 0.01719 |
+| 3 | `cakedev0` | 0.01672 |
+| 4 | `david-cortes-intel` | 0.01562 |
+| 5 | `lorentzenchr` | 0.01542 |
+| 6 | `lesteve` | 0.01510 |
+| 7 | `jeremiedbb` | 0.01120 |
+| 8 | `DeaMariaLeon` | 0.01089 |
+| 9 | `AnneBeyer` | 0.01058 |
+| 10 | `itamarst` | 0.00721 |
 
 ## Quem mais AGE (PageRank no grafo transposto)
 
 | # | login | valor |
 |---|---|---|
-| 1 | `ogrisel` | 0.08872 |
-| 2 | `lorentzenchr` | 0.06920 |
-| 3 | `lesteve` | 0.06012 |
-| 4 | `jeremiedbb` | 0.05893 |
-| 5 | `betatim` | 0.04439 |
-| 6 | `cakedev0` | 0.03792 |
-| 7 | `lucyleeow` | 0.03130 |
-| 8 | `StefanieSenger` | 0.03106 |
-| 9 | `AnneBeyer` | 0.02325 |
-| 10 | `DeaMariaLeon` | 0.01546 |
+| 1 | `ogrisel` | 0.08873 |
+| 2 | `lorentzenchr` | 0.06925 |
+| 3 | `lesteve` | 0.06009 |
+| 4 | `jeremiedbb` | 0.05898 |
+| 5 | `betatim` | 0.04441 |
+| 6 | `cakedev0` | 0.03794 |
+| 7 | `lucyleeow` | 0.03132 |
+| 8 | `StefanieSenger` | 0.03107 |
+| 9 | `AnneBeyer` | 0.02326 |
+| 10 | `DeaMariaLeon` | 0.01547 |
 
 ## Grau ponderado
 
@@ -54,53 +54,53 @@ Entrada (soma dos pesos recebidos):
 
 | # | login | valor |
 |---|---|---|
-| 1 | `scikit-learn-bot` | 592 |
-| 2 | `cakedev0` | 580 |
-| 3 | `lorentzenchr` | 564 |
-| 4 | `ogrisel` | 488 |
-| 5 | `betatim` | 394 |
-| 6 | `DeaMariaLeon` | 374 |
-| 7 | `lesteve` | 322 |
-| 8 | `jeremiedbb` | 300 |
-| 9 | `david-cortes-intel` | 298 |
-| 10 | `AnneBeyer` | 284 |
+| 1 | `cakedev0` | 580 |
+| 2 | `lorentzenchr` | 564 |
+| 3 | `ogrisel` | 488 |
+| 4 | `betatim` | 394 |
+| 5 | `DeaMariaLeon` | 374 |
+| 6 | `lesteve` | 322 |
+| 7 | `jeremiedbb` | 300 |
+| 8 | `david-cortes-intel` | 298 |
+| 9 | `AnneBeyer` | 284 |
+| 10 | `itamarst` | 222 |
 
 Saída (soma dos pesos emitidos):
 
 | # | login | valor |
 |---|---|---|
-| 1 | `ogrisel` | 1412 |
-| 2 | `lesteve` | 1218 |
-| 3 | `lorentzenchr` | 1058 |
-| 4 | `jeremiedbb` | 898 |
-| 5 | `betatim` | 686 |
-| 6 | `cakedev0` | 600 |
-| 7 | `StefanieSenger` | 502 |
-| 8 | `AnneBeyer` | 388 |
-| 9 | `lucyleeow` | 386 |
+| 1 | `ogrisel` | 1266 |
+| 2 | `lorentzenchr` | 1050 |
+| 3 | `lesteve` | 972 |
+| 4 | `jeremiedbb` | 874 |
+| 5 | `betatim` | 658 |
+| 6 | `cakedev0` | 578 |
+| 7 | `StefanieSenger` | 460 |
+| 8 | `lucyleeow` | 386 |
+| 9 | `AnneBeyer` | 358 |
 | 10 | `antoinebaker` | 226 |
 
 ## Volume × importância e efeito do peso
 
 | Comparação | Valor |
 |---|---|
-| Spearman PageRank × volume (itens abertos) | 0.286 |
-| Spearman PageRank × grau de entrada ponderado | 0.950 |
-| Spearman PageRank com peso × sem peso | 0.987 |
-| Top-10 em comum, com peso × sem peso | 9 de 10 |
+| Spearman PageRank × volume (itens abertos) | 0.295 |
+| Spearman PageRank × grau de entrada ponderado | 0.951 |
+| Spearman PageRank com peso × sem peso | 0.988 |
+| Top-10 em comum, com peso × sem peso | 10 de 10 |
 
 ## Comunidades (propagação de rótulos, 10 seeds)
 
-Modularidade Q = 0.132 ± 0.075; melhor seed = 9 (Q = 0.346),
-com 166 comunidades entre os vértices ativos.
+Modularidade Q = 0.131 ± 0.062; melhor seed = 5 (Q = 0.305),
+com 152 comunidades entre os vértices ativos.
 
 | Comunidade | Tamanho | Membros de maior PageRank |
 |---|---|---|
-| 0 | 290 | `betatim`, `ogrisel`, `cakedev0`, `david-cortes-intel`, `itamarst` |
-| 1 | 276 | `lesteve`, `DeaMariaLeon`, `AnneBeyer`, `scikit-learn-bot`, `StefanieSenger` |
-| 2 | 200 | `lorentzenchr`, `amueller`, `thomasjpfan`, `auguste-probabl`, `lcrmorin` |
-| 3 | 158 | `jeremiedbb`, `FrancoisPgm`, `mariam851`, `saimanoj14`, `mitalidaduria` |
-| 4 | 14 | `regarmukesh3g`, `ammar-iitm`, `VedantMadane`, `matteodellamico`, `norbertryc` |
+| 0 | 511 | `ogrisel`, `betatim`, `cakedev0`, `david-cortes-intel`, `lorentzenchr` |
+| 1 | 440 | `lesteve`, `jeremiedbb`, `DeaMariaLeon`, `AnneBeyer`, `StefanieSenger` |
+| 2 | 13 | `regarmukesh3g`, `ammar-iitm`, `VedantMadane`, `matteodellamico`, `norbertryc` |
+| 3 | 7 | `mayer79`, `solegalli`, `lionelkusch`, `Shikhar-Kesharwani`, `VimalN2005` |
+| 5 | 6 | `stephantul`, `harshahokrane`, `lfourniercm`, `Bindhumahanthi`, `Marwan-verse` |
 
 ## Figura
 
