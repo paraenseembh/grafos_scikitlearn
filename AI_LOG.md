@@ -148,3 +148,15 @@ ai: preenche contribuições individuais no relatório
   relatorio.tex; nenhuma pendência restante no texto.
 - Validação: PDF compilado sem erros, 14 páginas.
 ```
+
+## 2026-12-14 — Texto corrido de narração (Claude Code)
+
+```
+ai: escreve texto corrido de narração a partir das estatísticas
+
+- Pedido: texto único (sem divisão por slide) para o Lucas ler, baseado
+  nas estatísticas dos grafos.
+- IA escreveu: video/texto_narracao.md (~600 palavras, ~4 min).
+- Validação: números conferidos com estatisticas.json, resultados.md e
+  parse_report.json; frase de densidade corrigida (consolidado = 0,105%).
+```
