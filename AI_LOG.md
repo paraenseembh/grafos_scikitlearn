@@ -68,3 +68,16 @@ ai: gera vídeo-resumo e remove scikit-learn-bot dos grafos
 - Pendente para o grupo: revisar as interpretações, gravar a narração e
   conferir se outros logins com "bot" no nome são automação.
 ```
+
+## 2026-12-14 — Roteiro de narração (Claude Code)
+
+```
+ai: reescreve roteiro de narração do vídeo para gravação
+
+- Pedido: roteiro para gravar a narração por cima do vídeo.
+- IA escreveu: video/roteiro.md com 19 falas ajustadas ao tempo de cada
+  cena (contagem de palavras conferida por script, ~2,3 palavras/s),
+  divisão sugerida entre os três integrantes, texto corrido por pessoa,
+  dicas de gravação/edição e pronúncia.
+- Pendente para o grupo: ensaiar com o vídeo e ajustar a divisão.
+```
