@@ -23,7 +23,7 @@
 \newcommand{\gephicell}[2]{% arquivo, subtítulo
   \begin{minipage}[t]{.485\textwidth}\centering
     \IfFileExists{figuras/#1}{%
-      \includegraphics[width=\textwidth,height=6.2cm,keepaspectratio]{figuras/#1}%
+      \includegraphics[width=\textwidth,height=9.2cm,keepaspectratio]{figuras/#1}%
     }{%
       \fbox{\parbox[c][4.6cm][c]{.94\textwidth}{\centering
         \textcolor{red}{\textbf{[FIGURA DO GEPHI PENDENTE]}}\\[4pt]
@@ -109,14 +109,6 @@ especialmente rica. (iv) \emph{Disponibilidade de dados}: todo o histórico de
 acessível pela API do GitHub. O período analisado vai de \textbf{1º de dezembro
 de 2025 a 30 de novembro de 2026} (12 meses fechados).
 
-O restante do texto está organizado assim: a Seção~\ref{sec:teoria} apresenta a
-fundamentação teórica; a Seção~\ref{sec:biblioteca} descreve a biblioteca; a
-Seção~\ref{sec:coleta} trata da coleta e da modelagem; a
-Seção~\ref{sec:metodologia} descreve a metodologia; a
-Seção~\ref{sec:resultados} apresenta e discute os resultados; as
-Seções~\ref{sec:limitacoes} e~\ref{sec:conclusao} trazem as limitações e as
-conclusões; e a Seção~\ref{sec:contrib} identifica as contribuições individuais.
-
 % =====================================================================
 \section{Fundamentação teórica}\label{sec:teoria}
 
@@ -165,9 +157,7 @@ ana$\to$caio (9) e caio$\to$beto (8). Com $PR_0 = 0{,}25$ para todos, os
 pesos de saída são $W_{out}(\text{ana}) = 18$ e $W_{out}(\text{caio}) = 8$;
 beto e duda não têm saída, logo $D = 0{,}5$. O termo comum a todos é
 $0{,}15/4 + 0{,}85 \cdot 0{,}5/4 = 0{,}14375$. A Tabela~\ref{tab:prmanual}
-mostra a primeira iteração; o valor de beto, por exemplo, é
-$0{,}14375 + 0{,}85\,(0{,}25 \cdot 9/18 + 0{,}25 \cdot 8/8) = 0{,}4625$.
-Após 12 iterações, beto termina com 0,435, por receber revisões de dois
+mostra a primeira iteração. Após 12 iterações, beto termina com 0,435, por receber revisões de dois
 usuários, um dos quais (caio) também é revisado.
 
 \begin{table}[htb]
@@ -301,17 +291,15 @@ do usuário não poderia aparecer no Gephi.
 \begin{tabular}{@{}p{5.2cm}p{8.6cm}@{}}
 \toprule
 Ponto & Decisão \\ \midrule
-Peso inicial de vértice / aresta & 0,0 / 1,0 (uma aresta sem peso explícito conta como uma interação) \\
+Peso inicial de vértice / aresta & 0,0 / 1,0 (aresta sem peso explícito = uma interação) \\
 \texttt{addEdge} repetido & idempotente: não altera contador nem peso \\
 Laço $(u,u)$ & lança \texttt{SelfLoopError} \\
-Índice fora de $[0,n)$ & lança \texttt{InvalidVertexError} \\
+Índice fora de $[0,n)$; peso NaN ou infinito & lança \texttt{InvalidVertexError}; \texttt{InvalidWeightError} \\
 Aresta inexistente em remoção, pesos, divergência, convergência, incidência & lança \texttt{EdgeNotFoundError} \\
 Mesma aresta duas vezes em divergência/convergência & \texttt{False}: não são duas arestas distintas \\
 \texttt{isSuccessor(u,v)}, \texttt{isPredecessor(u,v)} & verdadeiros quando existe a aresta $(u,v)$, conforme o enunciado \\
 \texttt{isConnected} & conectividade fraca por BFS; $n \le 1$ é conexo \\
-\texttt{isCompleteGraph} & $m = n(n-1)$, válido porque o grafo é simples \\
-Peso NaN, infinito ou não numérico & lança \texttt{InvalidWeightError} \\
-Exportação & GEXF 1.3, \texttt{defaultedgetype="directed"}, peso e atributos extras por vértice \\ \bottomrule
+\texttt{isCompleteGraph} & $m = n(n-1)$, válido porque o grafo é simples \\ \bottomrule
 \end{tabular}
 \end{table}
 
@@ -452,7 +440,12 @@ e ponderando as arestas exclusivamente pela API da biblioteca. O rótulo de cada
 vértice é o login, e o peso do vértice é o número de itens abertos. Os quatro
 grafos são exportados em GEXF com atributos de PageRank, PageRank transposto,
 comunidade e graus ponderados, para visualização no Gephi \cite{bastian2009gephi}
-com o \textit{layout} ForceAtlas2 \cite{jacomy2014forceatlas2}.
+com o \textit{layout} ForceAtlas2 \cite{jacomy2014forceatlas2}. As figuras do
+relatório são geradas de forma reproduzível por um programa que usa o Gephi
+Toolkit (o Gephi como biblioteca, sem interface): ele lê os GEXF, remove os
+vértices isolados, aplica o ForceAtlas2 com pesos normalizados e exporta a
+imagem pelo mesmo renderizador do Gephi. O Gephi é usado apenas para desenhar;
+os grafos e as análises vêm da biblioteca própria.
 
 Os dois métodos foram implementados à mão sobre a interface pública de
 \texttt{AbstractGraph} (\texttt{getEdges}, sucessores, predecessores e pesos),
@@ -520,16 +513,19 @@ revisores concentram 78\% do peso. Nas discussões a participação é mais ampl
 (63\%) têm uma única ligação. A Figura~\ref{fig:redes} mostra
 as quatro redes.
 
-\begin{figure}[htb]
+\begin{figure}[p]
   \centering
   \gephicell{discussoes.png}{(a) Discussões}\hfill
   \gephicell{issues.png}{(b) Gerenciamento de \textit{issues}}\\[8pt]
   \gephicell{revisao.png}{(c) Revisão e integração}\hfill
   \gephicell{consolidado.png}{(d) Consolidado}
-  \caption{As quatro redes no Gephi (\textit{layout} ForceAtlas2). Tamanho do
-  vértice proporcional ao PageRank e cor pela comunidade da propagação de
-  rótulos. Em (b), estrelas em torno dos poucos usuários que fazem a triagem; em
-  (c), um núcleo de revisores ligado a muitos autores de PRs.}
+  \caption{As quatro redes desenhadas com o Gephi Toolkit (\textit{layout}
+  ForceAtlas2, vértices isolados removidos). Tamanho do vértice proporcional ao
+  PageRank, exceto em (b), em que é proporcional ao PageRank transposto, para
+  destacar quem fecha \textit{issues}; cor pela comunidade da propagação de rótulos
+  (as oito maiores em cores, as demais em cinza); rótulos nos 12 vértices de maior
+  valor. Em (b), leques em torno dos poucos usuários que fazem a triagem; em (c),
+  os autores e revisores centrais cercados pelos demais participantes.}
   \label{fig:redes}
 \end{figure}
 

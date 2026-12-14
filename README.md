@@ -78,6 +78,12 @@ Grafos, figuras e explicações (pasta [`grafos/`](grafos/README.md)):
 python -m grafos.gerar_grafos
 ```
 
+Figuras do relatório com o Gephi Toolkit (Gephi sem interface; requer Java 11+ e, em Linux sem tela, `xvfb-run`):
+
+```bash
+bash grafos/gephi/gerar_figuras.sh
+```
+
 Para o menu interativo, rode `python app.py`. Os arquivos `.gexf`, `resultados.json` e `estatisticas.csv` são gravados em `output/`.
 
 Sugestão: antes do período completo, faça uma coleta de 1 mês (`--since 2026-11-01 --until 2026-11-30 --raw data/raw_teste`) para medir tempo e volume. O coletor é retomável: se cair, rode o mesmo comando de novo.

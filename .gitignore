@@ -13,3 +13,5 @@ relatorio/*.bbl
 relatorio/*.blg
 relatorio/*.out
 relatorio/*.pdf
+grafos/gephi/lib/
+grafos/gephi/*.class

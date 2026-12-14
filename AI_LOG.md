@@ -117,3 +117,21 @@ ai: escreve o relatório SBC com os resultados reais
   cada integrante, revisão do texto e compilação no Overleaf com o
   template oficial da SBC.
 ```
+
+## 2026-12-14 — Figuras do Gephi automatizadas (Claude Code)
+
+```
+ai: gera as figuras do relatório com o Gephi Toolkit, sem abrir o Gephi
+
+- Pedido: alternativa a montar as figuras manualmente no Gephi (a
+  visualização estava com setas gigantes e núcleo amontoado).
+- IA escreveu: grafos/gephi/RenderGephi.java (Gephi Toolkit 0.10.1:
+  remove isolados, ForceAtlas2 com pesos normalizados e gravidade forte,
+  tamanho = PageRank, cor = comunidade, rótulos nos 12 maiores, exporta
+  PNG) e gerar_figuras.sh (baixa o toolkit do Maven Central e confere o
+  SHA-1). No grafo de issues o tamanho usa o PageRank transposto.
+- Relatório: figura 2x2 em página própria, legenda e metodologia
+  atualizadas; texto enxugado para voltar a 14 páginas.
+- Validação: |V| e |E| das figuras iguais aos do relatório; PDF compilado
+  sem erros (com substituto local do estilo SBC).
+```

@@ -1,5 +1,20 @@
 # Figuras do Gephi para o relatório
 
+## Jeito automático (recomendado)
+
+Na raiz do repositório:
+
+```bash
+bash grafos/gephi/gerar_figuras.sh
+```
+
+O script usa o **Gephi Toolkit** (o Gephi sem interface) para abrir cada `.gexf`, tirar os
+isolados, rodar o ForceAtlas2, aplicar tamanho por PageRank e cor por comunidade e exportar os
+quatro PNG nesta pasta. Precisa de Java 11+; em Linux sem tela, também do `xvfb-run`. Na primeira
+vez ele baixa o toolkit (~80 MB) do Maven Central e confere o SHA-1.
+
+## Jeito manual (pelo Gephi)
+
 O relatório procura estes quatro arquivos nesta pasta. Enquanto eles não existirem, o PDF
 mostra um quadro vermelho "FIGURA DO GEPHI PENDENTE" no lugar de cada um.
 
@@ -30,5 +45,5 @@ Os `.gexf` já trazem também `pagerank_transposto`, `grau_entrada_pond`, `grau_
 `vertex_weight` (itens abertos), caso queiram outras versões.
 
 Depois de salvar as imagens aqui, recompilem o relatório (no Overleaf, enviem também a pasta
-`figuras/`). As imagens ficam limitadas a 6,2 cm de altura para o texto continuar com no máximo
+`figuras/`). As imagens ficam limitadas a 9,2 cm de altura (a figura ocupa uma página inteira) para o texto continuar com no máximo
 15 páginas.
